@@ -15,7 +15,7 @@ export function seedIfEmpty() {
 
   if (projectCount === 0) {
     const insert = db.prepare(`
-      INSERT INTO projects (
+      INSERT OR IGNORE INTO projects (
         slug, ref, title, category, programme_fr, programme_en,
         location_fr, location_en, year, frame_fr, frame_en, role_fr, role_en,
         summary_fr, summary_en, body_fr, body_en, cover, gallery, featured, sort_order
@@ -61,7 +61,7 @@ export function seedIfEmpty() {
 
   if (!settingsRow) {
     db.prepare(`
-      INSERT INTO site_settings (
+      INSERT OR IGNORE INTO site_settings (
         id, full_name, founder, city, street_fr, street_en,
         postal_city_fr, postal_city_en, phone_display, phone_href,
         whatsapp_display, whatsapp_number, email, coordinates, map_query,

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { ContactForm } from "@/components/contact-form";
-import { FormDrop } from "@/components/form-scenes";
-import type { FormKey } from "@/components/asm-mark";
+import { defaultOgImage, languageAlternates, ogBase } from "@/lib/seo";
+import { Brief } from "@/components/site/brief";
 import { dict } from "@/content/dictionary";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
 import { whatsappLink } from "@/lib/site";
@@ -23,8 +22,9 @@ export async function generateMetadata({
     description: dict.contact.lead[l],
     alternates: {
       canonical: `/${l}/contact`,
-      languages: { fr: "/fr/contact", en: "/en/contact" },
+      languages: languageAlternates("/contact"),
     },
+    openGraph: { ...ogBase(l), url: `/${l}/contact`, images: [defaultOgImage] },
   };
 }
 
@@ -38,95 +38,66 @@ export default async function ContactPage({
   const c = dict.contact;
   const site = await getSettings();
 
-  return (
-    <section className="shell pb-28 pt-36 md:pt-44">
-      <div className="grid gap-8 pb-16 md:grid-cols-12">
-        <h1 className="display display-lg md:col-span-6">{c.title[locale]}</h1>
-        <p className="max-w-[46ch] self-end text-[1.0625rem] leading-relaxed text-graphite md:col-span-5 md:col-start-8">
-          {c.lead[locale]}
-        </p>
-      </div>
+  // Beside the brief: one picture per type of project (same order as
+  // dict.contact.subjectOptions), then the default.
+  const sideImages = [
+    "/projects/dar-el-hayat-cover.jpg",
+    "/projects/hotel-azla-cover.jpg",
+    "/projects/gare-routiere-cover.jpg",
+    "/projects/le-stade-04.jpg",
+    "/projects/centre-de-sante-cover.jpg",
+    "/projects/hybride-urbain-cover.jpg",
+    "/projects/cinquieme-facade-cover.jpg",
+    "/hero.jpg",
+  ];
 
-      <div className="grid gap-16 border-t border-rule pt-14 md:grid-cols-12 md:gap-12">
-        <div className="md:col-span-7">
-          <h2 className="label">{c.formTitle[locale]}</h2>
-          <div className="mt-10">
-            <ContactForm locale={locale} />
+  return (
+    <>
+      <Brief locale={locale} whatsappNumber={site.whatsappNumber} sideImages={sideImages} />
+
+      <section className="section wrap light">
+        <span className="eyebrow">{c.title[locale]}</span>
+        <h2 className="display d-l" style={{ marginBottom: "clamp(30px,4vw,60px)" }}>
+          {dict.ui.contactDetails[locale]}
+        </h2>
+        <div className="contact-grid">
+          <div data-reveal>
+            <h3 className="eyebrow">{c.studioLabel[locale]}</h3>
+            {site.street[locale] && <p>{site.street[locale]}</p>}
+            <p>{site.postalCity[locale]}</p>
+            <a
+              className="link"
+              style={{ marginTop: 10, display: "inline-block" }}
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapQuery)}`}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              {c.mapLink[locale]}
+            </a>
+          </div>
+          <div data-reveal>
+            <h3 className="eyebrow">{c.phoneLabel[locale]}</h3>
+            <a href={`tel:${site.phoneHref}`}>{site.phoneDisplay}</a>
+            <a
+              href={whatsappLink(c.whatsappPrefill[locale], site.whatsappNumber)}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              WhatsApp {site.whatsappDisplay}
+            </a>
+          </div>
+          <div data-reveal>
+            <h3 className="eyebrow">{c.emailLabel[locale]}</h3>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </div>
+          <div data-reveal>
+            <h3 className="eyebrow">{c.hoursLabel[locale]}</h3>
+            {c.hours[locale].map((line) => (
+              <p key={line}>{line}</p>
+            ))}
           </div>
         </div>
-
-        <aside className="md:col-span-4 md:col-start-9">
-          <a
-            href={whatsappLink(c.whatsappPrefill[locale], site.whatsappNumber)}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="btn btn-ink w-full justify-center"
-          >
-            {c.whatsapp[locale]}
-          </a>
-
-          <dl className="mt-12">
-            <ContactRow label={c.studioLabel[locale]} form="M">
-              {site.street[locale] && (
-                <span className="block">{site.street[locale]}</span>
-              )}
-              <span className="block">{site.postalCity[locale]}</span>
-              <a
-                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapQuery)}`}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="label link-underline mt-3 inline-block"
-              >
-                {c.mapLink[locale]} →
-              </a>
-            </ContactRow>
-
-            <ContactRow label={c.phoneLabel[locale]} form="S">
-              <a href={`tel:${site.phoneHref}`} className="data link-underline block">
-                {site.phoneDisplay}
-              </a>
-              <span className="data mt-1 block text-graphite">
-                WhatsApp {site.whatsappDisplay}
-              </span>
-            </ContactRow>
-
-            <ContactRow label={c.emailLabel[locale]} form="A">
-              <a href={`mailto:${site.email}`} className="link-underline">
-                {site.email}
-              </a>
-            </ContactRow>
-
-            <ContactRow label={c.hoursLabel[locale]} form="ASM">
-              {c.hours[locale].map((line) => (
-                <span key={line} className="block">
-                  {line}
-                </span>
-              ))}
-            </ContactRow>
-          </dl>
-        </aside>
-      </div>
-    </section>
-  );
-}
-
-function ContactRow({
-  label,
-  form,
-  children,
-}: {
-  label: string;
-  /** The mark's form that drops onto this row. */
-  form: FormKey | "ASM";
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="border-t border-rule py-5">
-      <dt className="label flex items-end justify-between gap-4">
-        {label}
-        <FormDrop form={form} height={16} />
-      </dt>
-      <dd className="mt-3 text-[0.9375rem] leading-relaxed text-graphite">{children}</dd>
-    </div>
+      </section>
+    </>
   );
 }

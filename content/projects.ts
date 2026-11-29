@@ -30,11 +30,19 @@ export const categoryLabels: Record<Category, I18nText> = {
   reuse: { fr: "Réhabilitation", en: "Adaptive reuse" },
 };
 
+export type GalleryShape = "wide" | "tall" | "plan" | "pair";
+
 export type GalleryItem = {
   src: string | null;
   caption: I18nText;
-  /** "wide" spans the full measure, "tall" sits in a half column. */
-  shape: "wide" | "tall";
+  /**
+   * "wide" spans the full measure, "tall" sits in a half column, "plan" is a
+   * drawing shown whole on white with a magnifying lens, "pair" is a
+   * before/after slider between `src` and `pair.src` (same viewpoint).
+   */
+  shape: GalleryShape;
+  /** The second image of a "pair". */
+  pair?: { src: string | null; caption: I18nText };
 };
 
 export type Project = {
@@ -89,11 +97,11 @@ export const projects: Project[] = [
     },
     cover: "/projects/le-stade-cover.jpg",
     gallery: [
-      { src: "/projects/le-stade-01.jpg", shape: "wide", caption: { fr: "Plan masse : le stade et les équipements qui l'entourent", en: "Masterplan: the stadium and the facilities around it" } },
+      { src: "/projects/le-stade-01.jpg", shape: "plan", caption: { fr: "Plan masse : le stade et les équipements qui l'entourent", en: "Masterplan: the stadium and the facilities around it" } },
       { src: "/projects/le-stade-04.jpg", shape: "wide", caption: { fr: "Galerie commerciale sous les gradins", en: "Retail concourse beneath the stands" } },
       { src: "/projects/le-stade-03.jpg", shape: "tall", caption: { fr: "Axonométrie éclatée des niveaux", en: "Exploded axonometric of the levels" } },
       { src: "/projects/le-stade-05.jpg", shape: "tall", caption: { fr: "Insertion dans le grand paysage de Tanger", en: "Set into the wider landscape of Tangier" } },
-      { src: "/projects/le-stade-02.jpg", shape: "wide", caption: { fr: "Coupe transversale", en: "Cross-section" } },
+      { src: "/projects/le-stade-02.jpg", shape: "plan", caption: { fr: "Coupe transversale", en: "Cross-section" } },
     ],
     featured: true,
   },
@@ -160,7 +168,7 @@ export const projects: Project[] = [
     },
     cover: "/projects/cinquieme-facade-cover.jpg",
     gallery: [
-      { src: "/projects/cinquieme-facade-01.jpg", shape: "wide", caption: { fr: "Plan masse", en: "Masterplan" } },
+      { src: "/projects/cinquieme-facade-01.jpg", shape: "plan", caption: { fr: "Plan masse", en: "Masterplan" } },
     ],
     featured: false,
   },
@@ -195,7 +203,7 @@ export const projects: Project[] = [
       { src: "/projects/hybride-urbain-02.jpg", shape: "tall", caption: { fr: "La passerelle et le parc", en: "The footbridge and the park" } },
       { src: "/projects/hybride-urbain-03.jpg", shape: "tall", caption: { fr: "Le parc, la Médina en fond", en: "The park, with the Medina behind" } },
       { src: "/projects/hybride-urbain-01.jpg", shape: "wide", caption: { fr: "Le téléphérique et le franchissement", en: "The cable car and the crossing" } },
-      { src: "/projects/hybride-urbain-04.jpg", shape: "wide", caption: { fr: "Coupe axonométrique sur le programme", en: "Axonometric section through the programme" } },
+      { src: "/projects/hybride-urbain-04.jpg", shape: "plan", caption: { fr: "Coupe axonométrique sur le programme", en: "Axonometric section through the programme" } },
     ],
     featured: true,
   },
@@ -295,9 +303,13 @@ export const projects: Project[] = [
     },
     cover: "/projects/gare-routiere-cover.jpg",
     gallery: [
-      { src: "/projects/gare-routiere-01.jpg", shape: "wide", caption: { fr: "Relevé du voisinage : les façades de l'Ensanche", en: "Surveying the neighbours: the façades of the Ensanche" } },
-      { src: "/projects/gare-routiere-02.jpg", shape: "tall", caption: { fr: "La halle réoccupée", en: "The hall reoccupied" } },
-      { src: "/projects/gare-routiere-03.jpg", shape: "tall", caption: { fr: "Vers la maison d'artiste", en: "Towards the artists' house" } },
+      { src: "/projects/gare-routiere-01.jpg", shape: "plan", caption: { fr: "Relevé du voisinage : les façades de l'Ensanche", en: "Surveying the neighbours: the façades of the Ensanche" } },
+      {
+        src: "/projects/gare-routiere-02.jpg",
+        shape: "pair",
+        caption: { fr: "La halle réoccupée", en: "The hall reoccupied" },
+        pair: { src: "/projects/gare-routiere-03.jpg", caption: { fr: "Vers la maison d'artiste", en: "Towards the artists' house" } },
+      },
     ],
     featured: false,
   },
@@ -334,7 +346,7 @@ export const projects: Project[] = [
     gallery: [
       { src: "/projects/centre-de-sante-01.jpg", shape: "wide", caption: { fr: "Maquette d'étude", en: "Study model" } },
       { src: "/projects/centre-de-sante-02.jpg", shape: "tall", caption: { fr: "Insertion dans le site", en: "Set into the site" } },
-      { src: "/projects/centre-de-sante-03.jpg", shape: "tall", caption: { fr: "Plan : la liaison entre les pôles", en: "Plan: the link between the poles" } },
+      { src: "/projects/centre-de-sante-03.jpg", shape: "plan", caption: { fr: "Plan : la liaison entre les pôles", en: "Plan: the link between the poles" } },
     ],
     featured: true,
   },

@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import { breadcrumbs, defaultOgImage, ogBase, jsonLd, languageAlternates, projectGraph } from "@/lib/seo";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Frame } from "@/components/frame";
-import { PortalReveal } from "@/components/form-scenes";
-import { Reveal } from "@/components/reveal";
+import { Placeholder } from "@/components/placeholder";
+import { Compare } from "@/components/site/compare";
+import { Lines } from "@/components/site/lines";
+import { PlanLens } from "@/components/site/plan-lens";
 import { dict } from "@/content/dictionary";
-import { categoryLabels } from "@/content/projects";
+import { categoryLabels, type Category, type GalleryItem } from "@/content/projects";
 import { getProject, listProjects } from "@/lib/data";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
 
@@ -31,12 +34,15 @@ export async function generateMetadata({
     description: project.summary[l],
     alternates: {
       canonical: `/${l}/projects/${slug}`,
-      languages: { fr: `/fr/projects/${slug}`, en: `/en/projects/${slug}` },
+      languages: languageAlternates(`/projects/${slug}`),
     },
     openGraph: {
+      ...ogBase(l),
       title: project.title,
       description: project.summary[l],
       type: "article",
+      url: `/${l}/projects/${slug}`,
+      images: [project.cover ? { url: project.cover, alt: project.title } : defaultOgImage],
     },
   };
 }
@@ -52,133 +58,168 @@ export default async function ProjectPage({
   if (!project) notFound();
 
   const index = projects.findIndex((p) => p.slug === slug);
-  const previous = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
   const p = dict.project;
+  const ui = dict.ui;
 
-  const facts: { label: string; value: string; mono?: boolean }[] = [
-    { label: p.ref[locale], value: project.ref, mono: true },
+  const facts: { label: string; value: string }[] = [
+    { label: p.ref[locale], value: project.ref },
     { label: p.programme[locale], value: project.programme[locale] },
     { label: p.location[locale], value: project.location[locale] },
     { label: p.frame[locale], value: project.frame[locale] },
     { label: p.role[locale], value: project.role[locale] },
-    { label: p.year[locale], value: project.year, mono: true },
+    { label: p.year[locale], value: project.year },
+  ].filter((f) => f.value);
+
+  const structuredData = [
+    projectGraph(project, locale),
+    breadcrumbs([
+      { name: locale === "fr" ? "Accueil" : "Home", path: `/${locale}` },
+      { name: dict.projects.title[locale], path: `/${locale}/projects` },
+      { name: project.title, path: `/${locale}/projects/${project.slug}` },
+    ]),
   ];
 
+  let planHintShown = false;
+  const figure = (item: GalleryItem, i: number) => {
+    const caption = item.caption[locale];
+    if (item.shape === "pair" && item.src && item.pair?.src) {
+      return (
+        <figure key={i} className="g-full">
+          <Compare
+            className="ph-compare"
+            before={item.src}
+            after={item.pair.src}
+            beforeLabel={caption}
+            afterLabel={item.pair.caption[locale]}
+            ariaLabel={`${project.title} — ${ui.compareHint[locale]}`}
+          />
+          <figcaption>{ui.compareHint[locale]}</figcaption>
+        </figure>
+      );
+    }
+    if (item.shape === "plan" && item.src) {
+      const hint = !planHintShown;
+      planHintShown = true;
+      return (
+        <figure key={i} className="g-full" data-reveal>
+          <PlanLens src={item.src} alt={caption} />
+          <figcaption>
+            {caption}
+            {hint && <span className="lens-hint"> · {ui.planHint[locale]}</span>}
+          </figcaption>
+        </figure>
+      );
+    }
+    const wide = item.shape !== "tall";
+    return (
+      <figure key={i} className={wide ? "g-full" : "g-half"}>
+        <div className="gal-media" data-reveal="img">
+          {item.src ? (
+            <Image src={item.src} alt={caption} fill sizes={wide ? "100vw" : "(min-width: 721px) 50vw, 100vw"} />
+          ) : (
+            <Placeholder seed={`${project.slug}-${i}`} className="absolute inset-0 h-full w-full" />
+          )}
+        </div>
+        <figcaption>{caption}</figcaption>
+      </figure>
+    );
+  };
+
   return (
-    <article className="pb-28">
-      {/*
-        The opening is the mark: an aperture with two jambs and a lintel, open
-        at the bottom where the ink band ends and the page proper begins. You
-        enter the project through the portal.
-      */}
-      <header data-surface="dark" className="bg-ink text-paper">
-        <div className="shell pt-32 md:pt-40">
-          <Link
-            href={`/${locale}/projects`}
-            className="label link-underline text-graphite-light"
-          >
+    <article>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structuredData)} />
+
+      <section className="ph-hero">
+        <div className="ph-hero-img">
+          {project.cover ? (
+            <Image src={project.cover} alt={project.title} fill sizes="100vw" priority />
+          ) : (
+            <Placeholder seed={project.slug} className="absolute inset-0 h-full w-full" />
+          )}
+        </div>
+        <div className="ph-hero-body">
+          <Link className="ph-back" href={`/${locale}/projects`}>
             ← {p.backToProjects[locale]}
           </Link>
+          <span className="eyebrow" style={{ color: "var(--plaster)" }}>
+            {[categoryLabels[project.category][locale], project.location[locale], project.year]
+              .filter(Boolean)
+              .join(" · ")}
+          </span>
+          <Lines as="h1" className="display d-xl" hero>
+            {project.title}
+          </Lines>
         </div>
+      </section>
 
-        <div className="shell mt-10 grid items-end gap-12 md:mt-12 md:grid-cols-12">
-          <div className="md:col-span-6 md:pb-20">
-            <p className="label text-gold">
-              {categoryLabels[project.category][locale]}
-            </p>
-            <h1 className="display display-lg mt-4">{project.title}</h1>
-            <p className="mt-7 max-w-[38ch] text-[1.0625rem] leading-relaxed text-graphite-light">
-              {project.summary[locale]}
+      <section className="section wrap white">
+        <div className="ph-intro">
+          <div>
+            <Lines className="display d-m">{project.summary[locale]}</Lines>
+            <div className="prose" style={{ marginTop: "clamp(22px,2.4vw,36px)" }} data-reveal>
+              {project.body[locale].map((paragraph, i) => (
+                <p key={i}>{paragraph}</p>
+              ))}
+            </div>
+            <div className="btn-row" style={{ marginTop: 32 }} data-reveal>
+              <Link className="btn ink" href={`/${locale}/contact?type=${contactType[project.category]}`}>
+                {ui.projectCta[locale]} <span className="arr" aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
+          <div data-reveal>
+            <span className="eyebrow" style={{ marginBottom: 12 }}>
+              {p.facts[locale]}
+            </span>
+            <dl className="spec">
+              {facts.map((f) => (
+                <div key={f.label}>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      {project.gallery.length > 0 && (
+        <section style={{ paddingBlock: "clamp(50px,7vw,110px)" }}>
+          <div className="wrap" style={{ marginBottom: "clamp(20px,3vw,44px)" }}>
+            <Lines className="display d-m">{ui.galleryTitle[locale]}</Lines>
+          </div>
+          <div className="gal">{project.gallery.map(figure)}</div>
+        </section>
+      )}
+
+      {next && next.slug !== project.slug && (
+        <Link className="next" href={`/${locale}/projects/${next.slug}`} data-cursor={ui.next[locale]}>
+          <div className="next-img">
+            {next.cover ? (
+              <Image src={next.cover} alt="" fill sizes="100vw" />
+            ) : (
+              <Placeholder seed={next.slug} className="absolute inset-0 h-full w-full" />
+            )}
+          </div>
+          <div className="next-body">
+            <span className="eyebrow" style={{ color: "var(--plaster)" }}>
+              {p.next[locale]}
+            </span>
+            <p className="display d-xl" style={{ marginTop: 12 }}>
+              {next.title}
             </p>
           </div>
-
-          <div className="md:col-span-5 md:col-start-8">
-            {/* The gold portal opens onto the cover as the page is uncovered. */}
-            <PortalReveal on="load">
-              <Frame
-                src={project.cover}
-                alt={project.title}
-                seed={project.slug}
-                className="aspect-[4/5] max-h-[60svh] border-x-2 border-t-2 border-gold"
-                sizes="(min-width: 768px) 42vw, 100vw"
-                priority
-              />
-            </PortalReveal>
-          </div>
-        </div>
-      </header>
-
-      <div className="shell mt-16 grid gap-12 md:mt-24 md:grid-cols-12">
-        <Reveal className="md:col-span-4">
-          <h2 className="label">{p.facts[locale]}</h2>
-          <dl className="mt-6">
-            {facts.map((fact) => (
-              <div
-                key={fact.label}
-                className="flex items-baseline justify-between gap-6 border-b border-rule py-3"
-              >
-                <dt className="label">{fact.label}</dt>
-                <dd className={`text-right text-[0.9375rem] ${fact.mono ? "data" : ""}`}>
-                  {fact.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
-
-        <Reveal className="prose-asm md:col-span-7 md:col-start-6" delay={80}>
-          {project.body[locale].map((paragraph, i) => (
-            <p key={i}>{paragraph}</p>
-          ))}
-        </Reveal>
-      </div>
-
-      {/* Gallery */}
-      <div className="shell mt-20 grid gap-x-8 gap-y-12 md:mt-28 md:grid-cols-12">
-        {project.gallery.map((item, i) => (
-          <Reveal
-            key={i}
-            className={item.shape === "wide" ? "md:col-span-12" : "md:col-span-6"}
-            delay={(i % 2) * 90}
-          >
-            <figure>
-              <PortalReveal>
-                <Frame
-                  src={item.src}
-                  alt={item.caption[locale]}
-                  seed={`${project.slug}-${i}`}
-                  className={item.shape === "wide" ? "aspect-[16/9]" : "aspect-[4/5]"}
-                  sizes={item.shape === "wide" ? "100vw" : "(min-width: 768px) 48vw, 100vw"}
-                />
-              </PortalReveal>
-              <figcaption className="label mt-4">{item.caption[locale]}</figcaption>
-            </figure>
-          </Reveal>
-        ))}
-      </div>
-
-      {/* Neighbours in the register */}
-      <nav
-        className="shell mt-24 grid gap-6 border-t border-rule pt-8 md:mt-32 md:grid-cols-2"
-        aria-label={dict.nav.projects[locale]}
-      >
-        <Link href={`/${locale}/projects/${previous.slug}`} className="group">
-          <span className="label">← {p.previous[locale]}</span>
-          <span className="display mt-2 block text-[1.75rem] leading-tight">
-            {previous.title}
-          </span>
         </Link>
-        <Link
-          href={`/${locale}/projects/${next.slug}`}
-          className="group md:text-right"
-        >
-          <span className="label">{p.next[locale]} →</span>
-          <span className="display mt-2 block text-[1.75rem] leading-tight">
-            {next.title}
-          </span>
-        </Link>
-      </nav>
+      )}
     </article>
   );
 }
+
+/** Which "type of project" the contact brief opens on, from a project's family. */
+const contactType: Record<Category, number> = {
+  equipment: 4,
+  lodging: 1,
+  urban: 5,
+  reuse: 2,
+};

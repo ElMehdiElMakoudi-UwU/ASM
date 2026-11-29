@@ -15,9 +15,32 @@ const globalForDb = globalThis as unknown as { asmDb?: Database.Database };
 export const db = globalForDb.asmDb ?? new Database(dbPath);
 if (process.env.NODE_ENV !== "production") globalForDb.asmDb = db;
 
-db.pragma("journal_mode = WAL");
-db.pragma("foreign_keys = ON");
+/**
+ * `next build` collects page data in several worker processes at once, and on
+ * a fresh checkout they all create the file and switch it to WAL together.
+ * That switch fails with SQLITE_BUSY immediately instead of waiting on the
+ * busy timeout, so retry briefly until one worker has finished the setup.
+ */
+function withBusyRetry(fn: () => void) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return fn();
+    } catch (err) {
+      if ((err as { code?: string }).code !== "SQLITE_BUSY" || attempt >= 50) {
+        throw err;
+      }
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 100);
+    }
+  }
+}
 
+withBusyRetry(() => {
+  db.pragma("journal_mode = WAL");
+  db.pragma("foreign_keys = ON");
+  initSchema();
+});
+
+function initSchema() {
 db.exec(`
   CREATE TABLE IF NOT EXISTS projects (
     slug TEXT PRIMARY KEY,
@@ -67,3 +90,4 @@ db.exec(`
     portrait TEXT
   );
 `);
+}

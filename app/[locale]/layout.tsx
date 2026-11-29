@@ -1,27 +1,30 @@
 import type { Metadata } from "next";
-import { Archivo, IBM_Plex_Mono, Instrument_Serif } from "next/font/google";
+import { Geologica, IBM_Plex_Mono, Instrument_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { PageTransition } from "@/components/page-transition";
 import { SiteLoader } from "@/components/site-loader";
+import { Dock } from "@/components/site/dock";
+import { SiteMotion } from "@/components/site/site-motion";
 import { dict } from "@/content/dictionary";
 import { getSettings } from "@/lib/data";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
-import { noindex, site as siteDefaults } from "@/lib/site";
+import { noindex } from "@/lib/site";
+import { baseUrl, defaultOgImage, jsonLd, languageAlternates, siteGraph, studioDescription } from "@/lib/seo";
 import "../globals.css";
+import "../site.css";
 
-const display = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+const display = Geologica({
+  subsets: ["latin", "latin-ext"],
+  axes: ["SHRP"],
+  variable: "--font-geologica",
   display: "swap",
 });
 
-const sans = Archivo({
-  subsets: ["latin"],
-  variable: "--font-archivo",
+const sans = Instrument_Sans({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-instrument-sans",
   display: "swap",
 });
 
@@ -31,8 +34,6 @@ const mono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
   display: "swap",
 });
-
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? siteDefaults.url;
 
 export async function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -47,30 +48,38 @@ export async function generateMetadata({
   const l: Locale = isLocale(locale) ? locale : "fr";
   const site = await getSettings();
 
-  const description =
-    l === "fr"
-      ? "Atelier d'architecture à Tanger. Architecture, intérieur, urbanisme et suivi de chantier dans tout le nord du Maroc."
-      : "Architecture studio in Tangier. Architecture, interiors, urban planning and site supervision across northern Morocco.";
+  const description = studioDescription(l);
+  const title = `${site.fullName} — ${l === "fr" ? "Architecte à Tanger" : "Architects in Tangier"}`;
 
   return {
     metadataBase: new URL(baseUrl),
     title: {
-      default: `${site.fullName} — ${l === "fr" ? "Architecte à Tanger" : "Architects in Tangier"}`,
-      template: `%s — ${site.name}`,
+      default: title,
+      template: `%s — ${site.fullName}, ${l === "fr" ? "architecte à Tanger" : "architect in Tangier"}`,
     },
     description,
     alternates: {
       canonical: `/${l}`,
-      languages: { fr: "/fr", en: "/en", "x-default": "/fr" },
+      languages: languageAlternates(),
     },
     openGraph: {
       type: "website",
       siteName: site.fullName,
       locale: l === "fr" ? "fr_MA" : "en_US",
-      title: `${site.fullName} — ${l === "fr" ? "Architecte à Tanger" : "Architects in Tangier"}`,
+      alternateLocale: l === "fr" ? ["en_US"] : ["fr_MA"],
+      title,
       description,
       url: `/${l}`,
+      images: [{ ...defaultOgImage, alt: site.fullName }],
     },
+    twitter: { card: "summary_large_image" },
+    keywords:
+      l === "fr"
+        ? ["architecte Tanger", "atelier d'architecture Tanger", "architecte nord du Maroc", "architecture intérieure Tanger", "urbanisme Tanger", "suivi de chantier", site.founder]
+        : ["architect Tangier", "architecture studio Tangier", "architect Morocco", "interior architect Tangier", "urban planning Morocco", "site supervision", site.founder],
+    authors: [{ name: site.founder }],
+    creator: site.founder,
+    category: "architecture",
     robots: { index: !noindex, follow: !noindex },
   };
 }
@@ -86,52 +95,26 @@ export default async function LocaleLayout({
   if (!isLocale(locale)) notFound();
   const site = await getSettings();
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ArchitecturalService",
-    name: site.fullName,
-    alternateName: site.name,
-    founder: { "@type": "Person", name: site.founder },
-    url: baseUrl,
-    email: site.email,
-    telephone: site.phoneDisplay,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: site.city,
-      addressCountry: "MA",
-      ...(site.street[locale] ? { streetAddress: site.street[locale] } : {}),
-    },
-    areaServed: site.areaServed,
-    sameAs: [site.social.instagram, site.social.linkedin].filter(Boolean),
-  };
-
   return (
     <html
       lang={locale}
-      className={`${display.variable} ${sans.variable} ${mono.variable}`}
+      className={`site ${display.variable} ${sans.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
       <head>
-        {/* Without scripting the reveal observer never runs, so the content
-            below the fold must not stay hidden. */}
-        <noscript>
-          <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
-        {/* Runs before the header paints: hides the real logo whenever
-            SiteLoader is about to run its threshold splash (every full page
-            load), so its animated stand-in is never doubled up with the
-            real one underneath. Mirrors SiteLoader's own gate exactly. */}
+        {/* Runs before paint. Marks the page as scripted (so headings and
+            reveals start hidden, ready to animate) or as motion-free; and
+            hides the real logo whenever SiteLoader is about to run its
+            threshold splash (every full page load), so its animated stand-in
+            is never doubled up with the real one. Mirrors SiteLoader's gate. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.setAttribute("data-intro-active","")}}catch(e){}`,
+            __html: `try{var h=document.documentElement;h.classList.add("js");if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){h.classList.add("no-motion")}else{h.setAttribute("data-intro-active","")}}catch(e){}`,
           }}
         />
       </head>
-      <body className="min-h-dvh antialiased">
-        <a
-          href="#main"
-          className="label sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-ink focus:px-4 focus:py-3 focus:text-paper"
-        >
+      <body>
+        <a href="#main" className="skip">
           {dict.common.skipToContent[locale]}
         </a>
         <SiteLoader />
@@ -139,9 +122,11 @@ export default async function LocaleLayout({
         <SiteHeader locale={locale} settings={site} />
         <main id="main">{children}</main>
         <SiteFooter locale={locale} settings={site} />
+        <Dock locale={locale} settings={site} />
+        <SiteMotion />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={jsonLd(siteGraph(site, locale))}
         />
       </body>
     </html>

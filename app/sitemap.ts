@@ -1,11 +1,24 @@
 import type { MetadataRoute } from "next";
-import { projects } from "@/content/projects";
+import { listProjects } from "@/lib/data";
 import { locales } from "@/lib/i18n";
-import { site } from "@/lib/site";
+import { baseUrl } from "@/lib/seo";
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? site.url;
+// Re-read hourly so projects added in /admin appear without a redeploy.
+export const revalidate = 3600;
 
-export default function sitemap(): MetadataRoute.Sitemap {
+function alternates(path: string) {
+  return {
+    languages: Object.fromEntries([
+      ...locales.map((l) => [l, `${baseUrl}/${l}${path}`]),
+      ["x-default", `${baseUrl}/fr${path}`],
+    ]),
+  };
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // Read from the database, not the seed file, so projects added in /admin
+  // are listed too.
+  const projects = await listProjects();
   const pages = ["", "/projects", "/services", "/studio", "/contact"];
   const now = new Date();
 
@@ -15,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: page === "" ? 1 : 0.8,
+      alternates: alternates(page),
     })),
   );
 
@@ -24,6 +38,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "yearly" as const,
       priority: 0.6,
+      alternates: alternates(`/projects/${project.slug}`),
+      images: [project.cover, ...project.gallery.map((g) => g.src)]
+        .filter((src): src is string => Boolean(src))
+        .map((src) => `${baseUrl}${src}`),
     })),
   );
 

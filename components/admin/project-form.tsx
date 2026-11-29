@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { categories, type Category, type GalleryItem, type Project } from "@/content/projects";
+import { categories, type Category, type GalleryItem, type GalleryShape, type Project } from "@/content/projects";
 import { ImageUploadField } from "@/components/admin/image-upload-field";
 
 const emptyProject: Project = {
@@ -231,18 +231,47 @@ export function ProjectForm({
               <Field label="Format">
                 <select
                   value={item.shape}
-                  onChange={(e) => updateGalleryItem(i, { shape: e.target.value as "wide" | "tall" })}
+                  onChange={(e) => {
+                    const shape = e.target.value as GalleryShape;
+                    updateGalleryItem(i, {
+                      shape,
+                      pair:
+                        shape === "pair"
+                          ? (item.pair ?? { src: null, caption: { fr: "", en: "" } })
+                          : undefined,
+                    });
+                  }}
                   className="input"
                 >
                   <option value="wide">Pleine largeur</option>
                   <option value="tall">Demi-colonne</option>
+                  <option value="plan">Plan / dessin (avec loupe)</option>
+                  <option value="pair">Avant / après (curseur entre deux images)</option>
                 </select>
               </Field>
               <BilingualField
-                label="Légende"
+                label={item.shape === "pair" ? "Légende de la 1re image" : "Légende"}
                 value={item.caption}
                 onChange={(l, v) => updateGalleryItem(i, { caption: { ...item.caption, [l]: v } })}
               />
+              {item.shape === "pair" && item.pair && (
+                <>
+                  <ImageUploadField
+                    label="2e image (même point de vue)"
+                    value={item.pair.src}
+                    onChange={(v) => updateGalleryItem(i, { pair: { ...item.pair!, src: v } })}
+                  />
+                  <BilingualField
+                    label="Légende de la 2e image"
+                    value={item.pair.caption}
+                    onChange={(l, v) =>
+                      updateGalleryItem(i, {
+                        pair: { ...item.pair!, caption: { ...item.pair!.caption, [l]: v } },
+                      })
+                    }
+                  />
+                </>
+              )}
               <button type="button" onClick={() => removeGalleryItem(i)} className="self-start text-[0.85rem] text-alert hover:underline">
                 Retirer cette image
               </button>

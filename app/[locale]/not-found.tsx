@@ -5,21 +5,25 @@ import { dict } from "@/content/dictionary";
 export default function NotFound() {
   // The locale segment is not available to not-found, so this page is bilingual.
   return (
-    <section className="shell flex min-h-[70vh] flex-col justify-center py-40">
-      <FallenForms className="mb-12 w-full max-w-[18rem]" />
-      <p className="label">404</p>
-      <h1 className="display display-lg mt-6">
+    <section className="nf">
+      <FallenForms className="w-full max-w-[18rem]" />
+      <span className="eyebrow">404</span>
+      <h1 className="display d-l">
         {dict.common.notFoundTitle.fr}
-        <span className="block italic opacity-50">{dict.common.notFoundTitle.en}</span>
+        <span className="muted" style={{ display: "block" }}>
+          {dict.common.notFoundTitle.en}
+        </span>
       </h1>
-      <p className="prose-asm mt-8">
-        <span>{dict.common.notFoundBody.fr}</span>
+      <p className="lede">
+        {dict.common.notFoundBody.fr}
+        <br />
+        <span className="muted">{dict.common.notFoundBody.en}</span>
       </p>
-      <div className="mt-10 flex gap-6">
-        <Link href="/fr" className="btn btn-ink">
-          {dict.common.backHome.fr}
+      <div className="btn-row">
+        <Link href="/fr" className="btn">
+          {dict.common.backHome.fr} <span className="arr" aria-hidden="true">→</span>
         </Link>
-        <Link href="/en" className="btn btn-ink">
+        <Link href="/en" className="btn ghost">
           {dict.common.backHome.en}
         </Link>
       </div>

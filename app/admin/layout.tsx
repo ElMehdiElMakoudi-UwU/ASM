@@ -26,7 +26,7 @@ const mono = IBM_Plex_Mono({
  */
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${sans.variable} ${mono.variable}`}>
+    <html lang="fr" className={`admin-ui ${sans.variable} ${mono.variable}`}>
       <body className="min-h-dvh bg-paper text-ink antialiased">
         <AdminNav />
         <main className="mx-auto max-w-5xl px-5 py-10">{children}</main>

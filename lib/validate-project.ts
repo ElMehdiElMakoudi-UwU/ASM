@@ -1,4 +1,4 @@
-import { categories } from "@/content/projects";
+import { categories, type GalleryShape } from "@/content/projects";
 import type { ProjectInput } from "@/lib/db/projects";
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -43,10 +43,21 @@ export function parseProjectInput(body: unknown): ProjectInput {
   const gallery = Array.isArray(b.gallery)
     ? b.gallery.map((item) => {
         const g = item as Record<string, unknown>;
+        const shape: GalleryShape =
+          (["tall", "plan", "pair"] as const).find((s) => s === g.shape) ?? "wide";
+        const pair = g.pair as Record<string, unknown> | undefined;
         return {
           src: typeof g.src === "string" && g.src ? g.src : null,
-          shape: g.shape === "tall" ? ("tall" as const) : ("wide" as const),
+          shape,
           caption: i18n(g.caption, "Gallery caption"),
+          ...(shape === "pair"
+            ? {
+                pair: {
+                  src: typeof pair?.src === "string" && pair.src ? pair.src : null,
+                  caption: i18n(pair?.caption ?? { fr: "", en: "" }, "Second image caption"),
+                },
+              }
+            : {}),
         };
       })
     : [];

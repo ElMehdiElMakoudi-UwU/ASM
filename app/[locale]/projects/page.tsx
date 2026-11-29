@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import { ProjectRegister } from "@/components/project-register";
+import { defaultOgImage, languageAlternates, ogBase } from "@/lib/seo";
+import { FinalCta } from "@/components/site/final-cta";
+import { Lines } from "@/components/site/lines";
+import { ProjectsIndex } from "@/components/site/projects-index";
 import { dict } from "@/content/dictionary";
 import { listProjects } from "@/lib/data";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
@@ -20,8 +23,9 @@ export async function generateMetadata({
     description: dict.projects.leadTouch[l],
     alternates: {
       canonical: `/${l}/projects`,
-      languages: { fr: "/fr/projects", en: "/en/projects" },
+      languages: languageAlternates("/projects"),
     },
+    openGraph: { ...ogBase(l), url: `/${l}/projects`, images: [defaultOgImage] },
   };
 }
 
@@ -35,18 +39,18 @@ export default async function ProjectsPage({
   const projects = await listProjects();
 
   return (
-    <section className="shell pb-28 pt-36 md:pt-44">
-      <header className="grid gap-8 pb-12 md:grid-cols-12">
-        <h1 className="display display-lg md:col-span-6">
-          {dict.projects.title[locale]}
-        </h1>
-        <p className="max-w-[46ch] self-end text-[1.0625rem] leading-relaxed text-graphite md:col-span-5 md:col-start-8">
-          <span className="hidden lg:inline">{dict.projects.lead[locale]}</span>
-          <span className="lg:hidden">{dict.projects.leadTouch[locale]}</span>
+    <>
+      <section className="page-head">
+        <span className="eyebrow">{dict.projects.title[locale]}</span>
+        <Lines as="h1" className="display d-xl" hero>
+          {dict.ui.projectsHead[locale]}
+        </Lines>
+        <p className="lede" data-reveal>
+          {dict.projects.leadTouch[locale]}
         </p>
-      </header>
-
-      <ProjectRegister projects={projects} locale={locale} />
-    </section>
+      </section>
+      <ProjectsIndex projects={projects} locale={locale} />
+      <FinalCta locale={locale} image="/projects/hybride-urbain-cover.jpg" />
+    </>
   );
 }
