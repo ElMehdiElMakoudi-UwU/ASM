@@ -20,19 +20,6 @@ export const dict = {
     heroCta: { fr: "Voir les projets", en: "See the projects" },
     scroll: { fr: "Faire défiler", en: "Scroll" },
 
-    manifestoLabel: { fr: "L'approche", en: "Approach" },
-    manifesto: {
-      fr: [
-        "Chaque projet part d'une lecture du site.",
-        "La pente qui sépare deux quartiers, le front de mer qu'il faut allonger, la place publique et ce qu'elle porte les jours de fête : ce sont ces contraintes-là qui donnent le parti, avant le premier trait. L'atelier travaille depuis Tanger, sur l'ensemble du nord du Maroc, de la première esquisse au suivi de chantier.",
-      ],
-      en: [
-        "Every project begins by reading the site.",
-        "The slope that divides two districts, the sea frontage that has to be lengthened, the public square and what it carries on feast days: those constraints give the parti, before the first line. The studio works from Tangier, across northern Morocco, from the first sketch to site supervision.",
-      ],
-    },
-    manifestoLink: { fr: "L'atelier", en: "About the studio" },
-
     selectedLabel: { fr: "Projets choisis", en: "Selected work" },
     selectedTitle: { fr: "Un extrait du dossier", en: "From the register" },
     allProjects: { fr: "Tous les projets", en: "All projects" },

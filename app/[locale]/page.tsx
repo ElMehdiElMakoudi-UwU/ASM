@@ -80,19 +80,6 @@ export default async function HomePage({
 
       <Marquee items={marquee} />
 
-      <section className="section wrap" id="approach">
-        <span className="eyebrow">{h.manifestoLabel[locale]}</span>
-        <div className="approach" style={{ marginTop: 18 }}>
-          <Lines className="display d-l">{h.manifesto[locale][0]}</Lines>
-          <div className="approach-side" data-reveal>
-            <p className="lede">{h.manifesto[locale][1]}</p>
-            <Link className="link" href={`/${locale}/studio`}>
-              {h.manifestoLink[locale]} →
-            </Link>
-          </div>
-        </div>
-      </section>
-
       <BeforeWall
         title={dict.beforeWall.title[locale]}
         steps={dict.beforeWall.steps[locale].map(([a, b]) => [a, b] as [string, string])}
