@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BeforeWall } from "@/components/site/before-wall";
 import { Compare } from "@/components/site/compare";
 import { FinalCta } from "@/components/site/final-cta";
 import { FloatImage } from "@/components/site/float-image";
@@ -91,6 +92,13 @@ export default async function HomePage({
           </div>
         </div>
       </section>
+
+      <BeforeWall
+        title={dict.beforeWall.title[locale]}
+        steps={dict.beforeWall.steps[locale].map(([a, b]) => [a, b] as [string, string])}
+        wall={dict.beforeWall.wall[locale]}
+        note={dict.beforeWall.note[locale]}
+      />
 
       <HorizontalPin className="rail-wrap" trackSelector=".rail">
         <div className="rail-head">

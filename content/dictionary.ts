@@ -249,6 +249,31 @@ export const dict = {
     contactDetails: { fr: "Ou directement.", en: "Or directly." },
   },
 
+  /** Home: the three decisions made before the first wall. */
+  beforeWall: {
+    title: {
+      fr: "L'argent se gagne ou se perd avant le premier mur.",
+      en: "Money is made or lost before the first wall.",
+    },
+    steps: {
+      fr: [
+        ["Le terrain", "Ce qu'il permet"],
+        ["Le bâtiment", "Ce qu'il peut contenir"],
+        ["Le ressenti", "Y vivre, y séjourner, l'acheter"],
+      ],
+      en: [
+        ["The plot", "What it allows"],
+        ["The building", "What it can hold"],
+        ["The feeling", "Living in it, staying in it, buying it"],
+      ],
+    },
+    wall: { fr: "Premier mur", en: "First wall" },
+    note: {
+      fr: "Nous rendons ces décisions visibles, tant qu'elles peuvent encore changer.",
+      en: "We make these decisions visible, while they can still change.",
+    },
+  },
+
   brief: {
     stepOf: { fr: "Étape {n} sur {total}", en: "Step {n} of {total}" },
     typeTitle: { fr: "Quel est votre projet ?", en: "What is your project?" },
