@@ -11,9 +11,9 @@ export const LOGO_INTRO_EVENT = "asm:logo-intro";
  * "Threshold" — the mark assembles itself from its three forms.
  *
  * Every full page load: on the ink backdrop, the roof (A), the stair (S) and
- * the portal (M) arrive as loose forms, tumble, and lock into the lockup. A
- * gold line draws across the whole screen, then closes into the A's crossbar,
- * the last piece of the mark. The studio name settles underneath; then the
+ * the portal (M) arrive as loose forms, tumble, and lock into the lockup. The
+ * A's gold crossbar, the last piece of the mark, then draws itself in place
+ * with a brief glow. The studio name settles underneath; then the
  * mark flies to the header and lands exactly on the real logo (measured,
  * FLIP-style) while the backdrop dissolves, and the two swap invisibly.
  * Clicking the header's own logo from another page replays it (see
@@ -70,7 +70,6 @@ export function SiteLoader() {
       const bg = q("[data-splash-bg]")[0];
       const mark = q("[data-splash-mark]")[0] as unknown as SVGSVGElement;
       const name = q("[data-splash-name]")[0];
-      const line = q("[data-splash-line]")[0];
       const [A] = q('[data-form="A"]');
       const [S] = q('[data-form="S"]');
       const [M] = q('[data-form="M"]');
@@ -82,7 +81,6 @@ export function SiteLoader() {
       gsap.set(M, { x: 130, y: 120, rotation: 90, autoAlpha: 0 });
       gsap.set(bar, { autoAlpha: 0 });
       gsap.set(name, { autoAlpha: 0, y: 6 });
-      gsap.set(line, { autoAlpha: 0 });
 
       const tl = gsap.timeline({ onComplete: finish, delay: 0.1 });
 
@@ -102,34 +100,22 @@ export function SiteLoader() {
         );
       });
 
-      // 2 · A gold line draws across the screen at the crossbar's height…
-      tl.add(() => {
-        const r = bar.getBoundingClientRect();
-        gsap.set(line, {
-          top: r.top + r.height / 2 - 1,
-          left: 0,
-          width: window.innerWidth,
-          height: 2,
-          scaleX: 0,
-          autoAlpha: 1,
-        });
-      }, 0.8);
-      tl.to(line, { scaleX: 1, duration: 0.5, ease: "expo.out" }, 0.8);
-      // …then closes into the A's crossbar, the last piece of the mark.
-      tl.to(
-        line,
+      // 2 · The crossbar, last piece of the mark, draws itself in place,
+      //     with a short gold glow that settles as it closes.
+      gsap.set(bar, { transformBox: "fill-box", transformOrigin: "0% 50%", scaleX: 0 });
+      tl.set(bar, { autoAlpha: 1 }, 0.95);
+      tl.to(bar, { scaleX: 1, duration: 0.6, ease: "expo.out" }, 0.95);
+      tl.fromTo(
+        bar,
+        { filter: "drop-shadow(0 0 0px rgba(211, 168, 59, 0))" },
         {
-          left: () => bar.getBoundingClientRect().left,
-          width: () => bar.getBoundingClientRect().width,
-          top: () => bar.getBoundingClientRect().top,
-          height: () => bar.getBoundingClientRect().height,
-          duration: 0.45,
-          ease: "power3.inOut",
+          keyframes: [
+            { filter: "drop-shadow(0 0 6px rgba(211, 168, 59, 0.9))", duration: 0.3, ease: "power2.out" },
+            { filter: "drop-shadow(0 0 0px rgba(211, 168, 59, 0))", duration: 0.5, ease: "power2.in" },
+          ],
         },
-        1.25,
+        0.95,
       );
-      tl.set(bar, { autoAlpha: 1 }, 1.7);
-      tl.set(line, { autoAlpha: 0 }, 1.7);
 
       tl.to(name, { autoAlpha: 0.7, y: 0, duration: 0.45, ease: "power2.out" }, 1.45);
 
@@ -197,14 +183,6 @@ export function SiteLoader() {
           Atelier Souhail Mharrech
         </span>
       </div>
-      <div
-        data-splash-line
-        className="fixed opacity-0"
-        style={{
-          background: "var(--color-gold)",
-          boxShadow: "0 0 10px rgba(211, 168, 59, 0.4)",
-        }}
-      />
     </div>
   );
 }
