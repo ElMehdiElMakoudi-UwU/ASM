@@ -186,8 +186,14 @@ export function PageTransition() {
       style={{ visibility: "hidden" }}
     >
       <div data-transition-panel className="absolute inset-0 bg-ink">
-        {/* The curtain's leading edge is the gold line. */}
-        <div className="absolute inset-x-0 top-0 h-[2px] bg-gold" />
+        {/* The curtain's leading edge: a faint gold hairline, fading out to the sides. */}
+        <div
+          className="absolute inset-x-0 top-0 h-px"
+          style={{
+            background:
+              "linear-gradient(90deg, transparent 15%, rgba(211, 168, 59, 0.55) 50%, transparent 85%)",
+          }}
+        />
         <div className="absolute inset-0 flex items-center justify-center">
           <AsmMark height={52} className="text-paper" />
         </div>
