@@ -12,6 +12,11 @@ import type { I18nList, I18nText } from "@/lib/i18n";
  *     The studio semesters (S6, S8, S9, S10) give the sequence but not the date.
  *   · `location` for Dar el hayat and Parking sous-sol, shown as "Nord du Maroc"
  *     because the portfolio does not name the site.
+ *
+ * Projects 09–12 come from renders supplied separately, outside the portfolio
+ * document. Their text describes only what the images show; location, year,
+ * frame and role are left empty (the site hides empty facts) until the
+ * architect confirms them.
  */
 
 /**
@@ -19,13 +24,14 @@ import type { I18nList, I18nText } from "@/lib/i18n";
  * would give every filter a single result, which is no filter at all. The
  * precise programme is carried on each project instead.
  */
-export const categories = ["equipment", "lodging", "urban", "reuse"] as const;
+export const categories = ["equipment", "lodging", "housing", "urban", "reuse"] as const;
 
 export type Category = (typeof categories)[number];
 
 export const categoryLabels: Record<Category, I18nText> = {
   equipment: { fr: "Équipement public", en: "Public buildings" },
   lodging: { fr: "Hébergement", en: "Accommodation" },
+  housing: { fr: "Habitat", en: "Housing" },
   urban: { fr: "Urbain et infrastructure", en: "Urban and infrastructure" },
   reuse: { fr: "Réhabilitation", en: "Adaptive reuse" },
 };
@@ -349,6 +355,129 @@ export const projects: Project[] = [
       { src: "/projects/centre-de-sante-03.jpg", shape: "plan", caption: { fr: "Plan : la liaison entre les pôles", en: "Plan: the link between the poles" } },
     ],
     featured: true,
+  },
+  {
+    slug: "villa-arcades",
+    ref: "09",
+    title: "Villa aux arcades",
+    category: "housing",
+    programme: { fr: "Villa", en: "Private house" },
+    location: { fr: "", en: "" },
+    year: "",
+    frame: { fr: "", en: "" },
+    role: { fr: "", en: "" },
+    summary: {
+      fr: "Trois niveaux, trois matières : une arcade enduite, une loggia de pierre sèche, une boîte blanche en porte-à-faux.",
+      en: "Three levels, three materials: a rendered arcade, a dry-stone loggia, a white box cantilevered above.",
+    },
+    body: {
+      fr: [
+        "La maison descend avec le terrain. Au niveau du jardin, une arcade de plein cintre enduite à la chaux ouvre les pièces de jour sur une terrasse en bois et la piscine ; un escalier extérieur longe le mur de clôture pour relier la rue au bas de la parcelle.",
+        "Au-dessus, la façade recule : un mur de pierre sèche percé de baies cintrées, protégé par un garde-corps vitré, forme une loggia habitée où l'on mange dehors. Le dernier niveau est une boîte blanche aux angles arrondis qui déborde et abrite à son tour une terrasse sous une sous-face en bois.",
+        "Les arcs et la pierre viennent du vocabulaire méditerranéen ; l'empilement des niveaux en retrait et en avancée, lui, est contemporain.",
+      ],
+      en: [
+        "The house steps down with the ground. At garden level, a lime-rendered arcade of round arches opens the day rooms onto a timber deck and the pool; an outside stair runs along the boundary wall from the street to the bottom of the plot.",
+        "Above, the façade steps back: a dry-stone wall pierced by arched openings, behind a glass balustrade, makes a loggia to live and eat in. The top floor is a white box with rounded corners that overhangs and shelters a terrace of its own beneath a timber soffit.",
+        "The arches and the stone come from the Mediterranean vocabulary; the stacking of levels, set back and pushed forward, is contemporary.",
+      ],
+    },
+    cover: "/projects/villa-arcades-cover.jpg",
+    gallery: [],
+    featured: true,
+  },
+  {
+    slug: "tour-ondulee",
+    ref: "10",
+    title: "Tour ondulée",
+    category: "housing",
+    programme: {
+      fr: "Immeuble mixte : commerces, bureaux et logements",
+      en: "Mixed-use: shops, offices and apartments",
+    },
+    location: { fr: "", en: "" },
+    year: "",
+    frame: { fr: "", en: "" },
+    role: { fr: "", en: "" },
+    summary: {
+      fr: "Une tour de logements dont les balcons ondulent d'un étage à l'autre, posée sur un socle vitré de commerces et de bureaux.",
+      en: "A residential tower whose balconies ripple from floor to floor, set on a glazed base of shops and offices.",
+    },
+    body: {
+      fr: [
+        "Le socle tient l'alignement de la rue : deux niveaux de commerces et un plateau de bureaux entièrement vitrés, qui gardent le trottoir animé.",
+        "Au-dessus, la tour de logements est une grille sombre et régulière. Ce sont les nez de balcon, en blanc, qui la font bouger : chaque dalle ondule et se décale par rapport à celle du dessous, si bien que la façade change de dessin selon l'angle et l'heure.",
+        "Chaque logement gagne ainsi un balcon profond par endroits, plus étroit ailleurs, et la tour se distingue des immeubles de brique qui l'entourent sans hausser le ton.",
+      ],
+      en: [
+        "The base holds the street line: two floors of shops and a floor of offices, fully glazed, keeping the pavement lively.",
+        "Above, the residential tower is a dark, regular grid. The white balcony edges are what make it move: each slab ripples and shifts against the one below, so the façade draws itself differently with the angle and the hour.",
+        "Every apartment gets a balcony that is deep in places and narrower in others, and the tower stands apart from the brick blocks around it without raising its voice.",
+      ],
+    },
+    cover: "/projects/tour-ondulee-cover.jpg",
+    gallery: [],
+    featured: false,
+  },
+  {
+    slug: "residence-piscine",
+    ref: "11",
+    title: "Résidence et piscine",
+    category: "housing",
+    programme: { fr: "Résidence de logements", en: "Apartment building" },
+    location: { fr: "", en: "" },
+    year: "",
+    frame: { fr: "", en: "" },
+    role: { fr: "", en: "" },
+    summary: {
+      fr: "Des appartements ouverts de bout en bout sur une piscine commune, et un toit-terrasse partagé.",
+      en: "Apartments open end to end onto a shared pool, with a shared roof terrace.",
+    },
+    body: {
+      fr: [
+        "La résidence se retourne vers son jardin : chaque étage s'ouvre par de grandes baies coulissantes sur une terrasse continue, bordée d'un garde-corps vitré et plantée de bacs.",
+        "En pied d'immeuble, les logements du rez-de-chaussée donnent de plain-pied sur la plage de la piscine commune. Au sommet, une pergola abrite un toit-terrasse partagé.",
+        "La façade alterne enduit clair, pierre et panneaux sombres pour rythmer la longueur du bâtiment et lire chaque logement.",
+      ],
+      en: [
+        "The building turns towards its garden: every floor opens through large sliding doors onto a continuous terrace, edged with a glass balustrade and lined with planters.",
+        "At ground level, the apartments step straight out onto the deck of the shared pool. At the top, a pergola shelters a shared roof terrace.",
+        "The façade alternates pale render, stone and dark panels to break up the length of the building and let each home read on its own.",
+      ],
+    },
+    cover: "/projects/residence-piscine-cover.jpg",
+    gallery: [],
+    featured: false,
+  },
+  {
+    slug: "interieurs-villa",
+    ref: "12",
+    title: "Intérieurs de villa",
+    category: "housing",
+    programme: { fr: "Architecture intérieure", en: "Interior architecture" },
+    location: { fr: "", en: "" },
+    year: "",
+    frame: { fr: "", en: "" },
+    role: { fr: "", en: "" },
+    summary: {
+      fr: "Deux séjours, deux registres : l'un contemporain sous double hauteur, l'autre qui fait entrer le salon marocain dans un plan ouvert.",
+      en: "Two living spaces, two registers: one contemporary under a double height, one that brings the Moroccan salon into an open plan.",
+    },
+    body: {
+      fr: [
+        "Le premier séjour se développe sur double hauteur. Une mezzanine vitrée le domine, un escalier à marches suspendues monte le long d'un jardin intérieur, et de grands châssis toute hauteur s'effacent sur la terrasse et le jardin.",
+        "Le second assemble deux mondes dans un même volume. D'un côté, un séjour contemporain autour d'une cheminée ; de l'autre, un salon marocain encadré d'arcs ciselés, sous un plafond en bois. Le même sol de marbre court sous les deux, et le patio planté au fond les relie.",
+      ],
+      en: [
+        "The first living room rises through a double height. A glazed mezzanine looks down on it, a stair of floating treads climbs alongside an indoor garden, and full-height frames slide away onto the terrace and the garden.",
+        "The second brings two worlds into one volume. On one side, a contemporary living area around a fireplace; on the other, a Moroccan salon framed by carved arches beneath a timber ceiling. The same marble floor runs under both, and the planted patio at the back ties them together.",
+      ],
+    },
+    cover: "/projects/interieurs-villa-cover.jpg",
+    gallery: [
+      { src: "/projects/interieurs-villa-01.jpg", shape: "wide", caption: { fr: "Séjour contemporain et salon marocain, sur un même sol", en: "Contemporary living room and Moroccan salon, on one floor" } },
+    ],
+    featured: false,
   },
 ];
 

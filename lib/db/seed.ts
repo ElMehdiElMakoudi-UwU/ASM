@@ -4,16 +4,31 @@ import { site } from "@/lib/site";
 import { db } from "@/lib/db/client";
 
 /**
+ * Projects added to the seed after the site first went live. A database
+ * seeded before then never sees them, because the initial seed only runs on
+ * an empty table, so each batch is inserted once into an existing database
+ * and recorded in `seed_batches`. Recording it means a project later deleted
+ * in /admin is not brought back on the next boot.
+ */
+const seedBatches: { id: string; slugs: string[] }[] = [
+  {
+    id: "2026-11-housing",
+    slugs: ["villa-arcades", "tour-ondulee", "residence-piscine", "interieurs-villa"],
+  },
+];
+
+/**
  * First boot only: copies the hand-written portfolio and practice details
  * into the database, so nothing already correct in the codebase is lost.
- * Every run after that is a no-op because the tables are no longer empty.
+ * After that, only seed batches not yet applied are inserted (see above).
  */
 export function seedIfEmpty() {
+  db.exec("CREATE TABLE IF NOT EXISTS seed_batches (id TEXT PRIMARY KEY)");
   const projectCount = (
     db.prepare("SELECT COUNT(*) AS n FROM projects").get() as { n: number }
   ).n;
 
-  if (projectCount === 0) {
+  {
     const insert = db.prepare(`
       INSERT OR IGNORE INTO projects (
         slug, ref, title, category, programme_fr, programme_en,
@@ -25,34 +40,60 @@ export function seedIfEmpty() {
         @summary_fr, @summary_en, @body_fr, @body_en, @cover, @gallery, @featured, @sort_order
       )
     `);
-    const insertMany = db.transaction((rows: typeof seedProjects) => {
-      rows.forEach((p, i) => {
-        insert.run({
-          slug: p.slug,
-          ref: p.ref,
-          title: p.title,
-          category: p.category,
-          programme_fr: p.programme.fr,
-          programme_en: p.programme.en,
-          location_fr: p.location.fr,
-          location_en: p.location.en,
-          year: p.year,
-          frame_fr: p.frame.fr,
-          frame_en: p.frame.en,
-          role_fr: p.role.fr,
-          role_en: p.role.en,
-          summary_fr: p.summary.fr,
-          summary_en: p.summary.en,
-          body_fr: JSON.stringify(p.body.fr),
-          body_en: JSON.stringify(p.body.en),
-          cover: p.cover,
-          gallery: JSON.stringify(p.gallery),
-          featured: p.featured ? 1 : 0,
-          sort_order: i,
-        });
+    const insertOne = (p: (typeof seedProjects)[number], i: number) =>
+      insert.run({
+        slug: p.slug,
+        ref: p.ref,
+        title: p.title,
+        category: p.category,
+        programme_fr: p.programme.fr,
+        programme_en: p.programme.en,
+        location_fr: p.location.fr,
+        location_en: p.location.en,
+        year: p.year,
+        frame_fr: p.frame.fr,
+        frame_en: p.frame.en,
+        role_fr: p.role.fr,
+        role_en: p.role.en,
+        summary_fr: p.summary.fr,
+        summary_en: p.summary.en,
+        body_fr: JSON.stringify(p.body.fr),
+        body_en: JSON.stringify(p.body.en),
+        cover: p.cover,
+        gallery: JSON.stringify(p.gallery),
+        featured: p.featured ? 1 : 0,
+        sort_order: i,
       });
+    const insertMany = db.transaction((rows: typeof seedProjects) => {
+      rows.forEach((p, i) => insertOne(p, i));
     });
-    insertMany(seedProjects);
+    const markBatch = db.prepare("INSERT OR IGNORE INTO seed_batches (id) VALUES (?)");
+    const applied = new Set(
+      (db.prepare("SELECT id FROM seed_batches").all() as { id: string }[]).map((r) => r.id),
+    );
+
+    if (projectCount === 0) {
+      // A fresh database gets everything, and every batch counts as applied.
+      insertMany(seedProjects);
+      seedBatches.forEach((b) => markBatch.run(b.id));
+    } else {
+      // An existing one gets only the batches it has not seen yet, placed
+      // after whatever order /admin has set.
+      const maxOrder = (
+        db.prepare("SELECT COALESCE(MAX(sort_order), -1) AS m FROM projects").get() as { m: number }
+      ).m;
+      db.transaction(() => {
+        let order = maxOrder + 1;
+        for (const batch of seedBatches) {
+          if (applied.has(batch.id)) continue;
+          for (const slug of batch.slugs) {
+            const p = seedProjects.find((x) => x.slug === slug);
+            if (p) insertOne(p, order++);
+          }
+          markBatch.run(batch.id);
+        }
+      })();
+    }
   }
 
   const settingsRow = db

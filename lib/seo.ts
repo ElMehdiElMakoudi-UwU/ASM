@@ -162,7 +162,9 @@ export function projectGraph(project: Project, locale: Locale) {
     text: project.body[locale].join("\n\n"),
     genre: categoryLabels[project.category][locale],
     about: project.programme[locale],
-    locationCreated: { "@type": "Place", name: project.location[locale] },
+    ...(project.location[locale]
+      ? { locationCreated: { "@type": "Place", name: project.location[locale] } }
+      : {}),
     ...(/^\d{4}$/.test(project.year) ? { dateCreated: project.year } : {}),
     inLanguage: locale,
     url: `${baseUrl}/${locale}/projects/${project.slug}`,

@@ -220,6 +220,7 @@ export default async function ProjectPage({
 const contactType: Record<Category, number> = {
   equipment: 4,
   lodging: 1,
+  housing: 0,
   urban: 5,
   reuse: 2,
 };

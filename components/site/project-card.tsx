@@ -38,7 +38,7 @@ export function ProjectCard({
           {project.title}
         </h3>
         <span>
-          {categoryLabels[project.category][locale]} · {project.location[locale]}
+          {[categoryLabels[project.category][locale], project.location[locale]].filter(Boolean).join(" · ")}
         </span>
       </div>
     </Link>

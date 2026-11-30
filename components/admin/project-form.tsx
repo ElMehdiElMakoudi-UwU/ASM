@@ -25,6 +25,7 @@ const emptyProject: Project = {
 const categoryLabelsFr: Record<Category, string> = {
   equipment: "Équipement public",
   lodging: "Hébergement",
+  housing: "Habitat",
   urban: "Urbain et infrastructure",
   reuse: "Réhabilitation",
 };

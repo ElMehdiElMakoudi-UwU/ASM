@@ -20,7 +20,7 @@ overwrite each other, which surfaces as `ChunkLoadError` in the browser.
 
 | Path | What it holds |
 | --- | --- |
-| `content/projects.ts` | The **seed** copy of every project — text, facts, gallery captions, image paths. Loaded into the database once, on first boot; editing it after that has no effect on the live site (edit through `/admin` instead). |
+| `content/projects.ts` | The **seed** copy of every project — text, facts, gallery captions, image paths. Loaded into the database once, on first boot; editing it after that has no effect on the live site (edit through `/admin` instead). Projects added to the seed later go into a batch in `lib/db/seed.ts`, which inserts them once into an existing database. |
 | `lib/site.ts` | The **seed** copy of the studio's practice details — address, phone, WhatsApp, email, social links, registration number. Same caveat: `/admin` owns it after first boot. |
 | `content/dictionary.ts` | All interface copy in both languages — nav labels, service descriptions, form strings — plus the service lines, the five commission stages, the working rules and the figures. This one is still static code; only projects and the studio bio/contact details moved to the database. |
 | `app/globals.css` | The whole design system: colours, type roles, spacing, motion. |
