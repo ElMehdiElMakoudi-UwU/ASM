@@ -95,10 +95,10 @@ export default async function HomePage({
           </Link>
         </div>
         <div className="rail">
-          {projects.map((p) => (
+          {featured.map((p) => (
             <ProjectCard
               key={p.slug}
-              project={p}
+              project={p.slug === "le-stade" ? { ...p, cover: "/hero.jpg" } : p}
               locale={locale}
               cursor={ui.view[locale]}
               sizes="(min-width: 721px) 68vw, 84vw"

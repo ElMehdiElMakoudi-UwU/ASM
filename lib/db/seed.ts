@@ -13,13 +13,15 @@ import { db } from "@/lib/db/client";
  * A batch can also `refresh` fields of projects already in the database from
  * the seed copy, once, for corrections that must reach the live site.
  */
-type RefreshField = "ref" | "location" | "role" | "body";
+type RefreshField = "ref" | "featured" | "location" | "role" | "body";
 const seedBatches: {
   id: string;
   slugs?: string[];
   first?: boolean;
   refresh?: { slug: string; fields: RefreshField[] }[];
   remove?: string[];
+  /** Puts these projects first, in this order, ahead of any others. */
+  reorder?: string[];
 }[] = [
   {
     id: "2026-11-housing",
@@ -46,6 +48,19 @@ const seedBatches: {
       "alma-marrakech", "le-stade", "hotel-azla", "gare-routiere", "centre-de-sante",
       "villa-arcades", "tour-ondulee", "residence-piscine", "interieurs-villa",
     ].map((slug) => ({ slug, fields: ["ref"] as RefreshField[] })),
+  },
+  // "Projets choisis" and the homepage slideshow both show the featured
+  // projects: the strongest six, moved to the top of the register as 01–06.
+  {
+    id: "2026-11-selection",
+    reorder: [
+      "alma-marrakech", "villa-arcades", "le-stade", "tour-ondulee", "interieurs-villa",
+      "hotel-azla", "centre-de-sante", "gare-routiere", "residence-piscine",
+    ],
+    refresh: [
+      "alma-marrakech", "villa-arcades", "le-stade", "tour-ondulee", "interieurs-villa",
+      "hotel-azla", "centre-de-sante", "gare-routiere", "residence-piscine",
+    ].map((slug) => ({ slug, fields: ["ref", "featured"] as RefreshField[] })),
   },
 ];
 
@@ -102,6 +117,10 @@ export function seedIfEmpty() {
           db.prepare("UPDATE projects SET ref = ? WHERE slug = ?").run(p.ref, p.slug);
           continue;
         }
+        if (f === "featured") {
+          db.prepare("UPDATE projects SET featured = ? WHERE slug = ?").run(p.featured ? 1 : 0, p.slug);
+          continue;
+        }
         const [fr, en] =
           f === "body"
             ? [JSON.stringify(p.body.fr), JSON.stringify(p.body.en)]
@@ -142,6 +161,14 @@ export function seedIfEmpty() {
           }
           for (const slug of batch.remove ?? []) {
             db.prepare("DELETE FROM projects WHERE slug = ?").run(slug);
+          }
+          if (batch.reorder) {
+            const lowest = (
+              db.prepare("SELECT COALESCE(MIN(sort_order), 0) AS m FROM projects").get() as { m: number }
+            ).m;
+            const setOrder = db.prepare("UPDATE projects SET sort_order = ? WHERE slug = ?");
+            const base = lowest - batch.reorder.length;
+            batch.reorder.forEach((slug, i) => setOrder.run(base + i, slug));
           }
           for (const { slug, fields } of batch.refresh ?? []) {
             const p = seedProjects.find((x) => x.slug === slug);
