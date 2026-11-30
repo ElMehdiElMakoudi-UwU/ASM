@@ -10,11 +10,14 @@ import { db } from "@/lib/db/client";
  * and recorded in `seed_batches`. Recording it means a project later deleted
  * in /admin is not brought back on the next boot.
  */
-const seedBatches: { id: string; slugs: string[] }[] = [
+const seedBatches: { id: string; slugs: string[]; first?: boolean }[] = [
   {
     id: "2026-11-housing",
     slugs: ["villa-arcades", "tour-ondulee", "residence-piscine", "interieurs-villa"],
   },
+  // The lead project: placed at the top of the register, so it also opens
+  // the homepage slideshow.
+  { id: "2026-11-alma", slugs: ["alma-marrakech"], first: true },
 ];
 
 /**
@@ -79,16 +82,21 @@ export function seedIfEmpty() {
     } else {
       // An existing one gets only the batches it has not seen yet, placed
       // after whatever order /admin has set.
-      const maxOrder = (
-        db.prepare("SELECT COALESCE(MAX(sort_order), -1) AS m FROM projects").get() as { m: number }
-      ).m;
+      const { lo, hi } = db
+        .prepare("SELECT COALESCE(MIN(sort_order), 0) AS lo, COALESCE(MAX(sort_order), -1) AS hi FROM projects")
+        .get() as { lo: number; hi: number };
       db.transaction(() => {
-        let order = maxOrder + 1;
+        let last = hi + 1;
+        let first = lo - 1;
         for (const batch of seedBatches) {
           if (applied.has(batch.id)) continue;
-          for (const slug of batch.slugs) {
-            const p = seedProjects.find((x) => x.slug === slug);
-            if (p) insertOne(p, order++);
+          const rows = batch.slugs
+            .map((slug) => seedProjects.find((x) => x.slug === slug))
+            .filter((p) => p !== undefined);
+          if (batch.first) {
+            [...rows].reverse().forEach((p) => insertOne(p, first--));
+          } else {
+            rows.forEach((p) => insertOne(p, last++));
           }
           markBatch.run(batch.id);
         }

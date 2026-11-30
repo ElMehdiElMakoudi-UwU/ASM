@@ -17,6 +17,11 @@ import type { I18nList, I18nText } from "@/lib/i18n";
  * document. Their text describes only what the images show; location, year,
  * frame and role are left empty (the site hides empty facts) until the
  * architect confirms them.
+ *
+ * Alma Marrakech comes from the "Alma Marrakech — résidence fermée" sketch
+ * design dossier (Sept 2026), published under the name Archifusion. Every
+ * figure here is from that dossier. Souhail's role on it is not stated there,
+ * so `role` stays empty until confirmed.
  */
 
 /**
@@ -72,6 +77,56 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "alma-marrakech",
+    ref: "13",
+    title: "Alma Marrakech",
+    category: "housing",
+    programme: {
+      fr: "Résidence fermée de 115 villas",
+      en: "Gated community of 115 villas",
+    },
+    location: { fr: "Région de Marrakech", en: "Marrakech region" },
+    year: "2026",
+    frame: { fr: "Esquisse architecturale", en: "Sketch design" },
+    role: { fr: "", en: "" },
+    summary: {
+      fr: "Cent quinze villas sur six hectares, deux types de maison et une rue pensée comme un jardin.",
+      en: "A hundred and fifteen villas on six hectares, two house types, and a street designed as a garden.",
+    },
+    body: {
+      fr: [
+        "Le terrain, d'environ six hectares, se trouve aux portes de Marrakech, à proximité de la route nationale N7. Cet accès direct et cette visibilité en font un site à fort potentiel, notamment pour un habitat à vocation touristique.",
+        "Le projet est une résidence fermée de 115 villas en rez-de-chaussée plus un étage, réparties en deux types : 34 villas de type 01 sur des lots d'environ 335 m², et 81 villas de type 02 sur des lots de 250 m². Les lots s'organisent en îlots le long de rues intérieures, avec plusieurs accès à la résidence, et un club house, une salle de sport et un équipement viennent compléter le programme.",
+        "Chaque villa s'ouvre sur son jardin et sa piscine. Au rez-de-chaussée, le hall d'entrée distribue un salon marocain, un salon européen, un séjour et la cuisine ; à l'étage, une suite parentale avec dressing et des chambres ouvrent sur des terrasses. Le type 02 ajoute un séjour en double hauteur.",
+        "Les façades alternent enduit blanc et parements couleur terre de Marrakech, rythmés par des débords de dalle et des garde-corps vitrés. Le long des rues, les palmiers, les jardins plantés et une place à jets d'eau font de l'espace commun un lieu où l'on s'arrête.",
+      ],
+      en: [
+        "The site, about six hectares, lies on the edge of Marrakech, close to the N7 national road. That direct access and visibility give it strong potential, notably for tourism-oriented housing.",
+        "The project is a gated community of 115 two-storey villas in two types: 34 Type 01 villas on plots of about 335 m², and 81 Type 02 villas on 250 m² plots. The plots are grouped in blocks along internal streets with several entrances to the residence, and a clubhouse, a gym and a community facility complete the brief.",
+        "Every villa opens onto its own garden and pool. On the ground floor, the entrance hall leads to a Moroccan salon, a European-style lounge, a living room and the kitchen; upstairs, a master suite with dressing room and the bedrooms open onto terraces. Type 02 adds a double-height living room.",
+        "The façades alternate white render with cladding in Marrakech's earth tones, set off by projecting slabs and glass balustrades. Along the streets, palms, planted gardens and a square with water jets make the shared space somewhere to stop.",
+      ],
+    },
+    cover: "/projects/alma-marrakech-cover.jpg",
+    gallery: [
+      { src: "/projects/alma-marrakech-01.jpg", shape: "plan", caption: { fr: "Plan masse : 115 lots, les rues intérieures et les équipements", en: "Masterplan: 115 plots, the internal streets and the facilities" } },
+      { src: "/projects/alma-marrakech-02.jpg", shape: "wide", caption: { fr: "L'entrée de la résidence", en: "The entrance to the residence" } },
+      {
+        src: "/projects/alma-marrakech-03.jpg",
+        shape: "pair",
+        caption: { fr: "La rue au coucher du soleil", en: "The street at sunset" },
+        pair: { src: "/projects/alma-marrakech-04.jpg", caption: { fr: "La même rue, à la nuit tombée", en: "The same street at nightfall" } },
+      },
+      { src: "/projects/alma-marrakech-05.jpg", shape: "wide", caption: { fr: "La place aux jets d'eau", en: "The square with water jets" } },
+      { src: "/projects/alma-marrakech-06.jpg", shape: "plan", caption: { fr: "Villa type 01, rez-de-chaussée", en: "Type 01 villa, ground floor" } },
+      { src: "/projects/alma-marrakech-07.jpg", shape: "tall", caption: { fr: "Le séjour ouvert sur le jardin", en: "The living room open to the garden" } },
+      { src: "/projects/alma-marrakech-08.jpg", shape: "tall", caption: { fr: "La piscine et la terrasse", en: "The pool and the terrace" } },
+      { src: "/projects/alma-marrakech-09.jpg", shape: "tall", caption: { fr: "La suite parentale", en: "The master suite" } },
+      { src: "/projects/alma-marrakech-10.jpg", shape: "tall", caption: { fr: "Le séjour en double hauteur", en: "The double-height living room" } },
+    ],
+    featured: true,
+  },
   {
     slug: "le-stade",
     ref: "01",
