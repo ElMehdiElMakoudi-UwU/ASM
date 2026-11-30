@@ -19,9 +19,8 @@ import type { I18nList, I18nText } from "@/lib/i18n";
  * architect confirms them.
  *
  * Alma Marrakech comes from the "Alma Marrakech — résidence fermée" sketch
- * design dossier (Sept 2026), published under the name Archifusion. Every
- * figure here is from that dossier. Souhail's role on it is not stated there,
- * so `role` stays empty until confirmed.
+ * design dossier (Sept 2026). Every figure here is from that dossier; the
+ * architect confirmed it is his project and that it is in Marrakech.
  */
 
 /**
@@ -86,10 +85,10 @@ export const projects: Project[] = [
       fr: "Résidence fermée de 115 villas",
       en: "Gated community of 115 villas",
     },
-    location: { fr: "Région de Marrakech", en: "Marrakech region" },
+    location: { fr: "Marrakech", en: "Marrakech" },
     year: "2026",
     frame: { fr: "Esquisse architecturale", en: "Sketch design" },
-    role: { fr: "", en: "" },
+    role: { fr: "Conception", en: "Design" },
     summary: {
       fr: "Cent quinze villas sur six hectares, deux types de maison et une rue pensée comme un jardin.",
       en: "A hundred and fifteen villas on six hectares, two house types, and a street designed as a garden.",
@@ -148,12 +147,12 @@ export const projects: Project[] = [
       fr: [
         "Les grands stades posent un problème économique simple : ils coûtent en permanence et ne servent qu'épisodiquement. Passée la compétition qui les a fait construire, ils restent debout, vides, et pèsent sur la collectivité qui les entretient.",
         "Le projet prend le Grand Stade de Tanger comme cas d'étude et propose la multifonctionnalité comme réponse. Autour et sous les gradins viennent s'installer des fonctions qui vivent hors saison : commerces, salle de sport, cinéma, piste de bowling, salle de jeux, patinoire, musée du stade. L'enceinte devient un équipement de quartier qui se remplit les jours sans match.",
-        "L'étude a porté sur l'intégralité du projet — analyse du site et de l'histoire de l'enceinte, plan masse, programmation des niveaux, coupes et images. Elle prolonge une expérience de terrain : la participation au chantier du Grand Stade de Tanger, en suivi de chantier, coordination et préparation des dossiers de consultation.",
+        "L'étude a porté sur l'intégralité du projet — analyse du site et de l'histoire de l'enceinte, plan masse, programmation des niveaux, coupes et images. Elle prolonge une expérience de terrain : au sein du cabinet d'architecture Anouar Amaoui, la participation au chantier du Grand Stade de Tanger, en suivi de chantier, coordination et préparation des dossiers de consultation.",
       ],
       en: [
         "Large stadiums pose a simple economic problem: they cost money continuously and are used only occasionally. Once the tournament that built them has passed, they stand empty and weigh on whoever maintains them.",
         "The project takes the Grand Stade de Tanger as its case and proposes multifunctionality as the answer. Around and beneath the stands sit uses that live out of season: shops, a gym, a cinema, a bowling alley, a games room, an ice rink, a stadium museum. The bowl becomes a neighbourhood facility that fills on days without a match.",
-        "The study covered the whole project — site and stadium history, masterplan, programming of each level, sections and images. It follows on from time on site: working on the construction of the Grand Stade de Tanger, on site supervision, coordination and tender documentation.",
+        "The study covered the whole project — site and stadium history, masterplan, programming of each level, sections and images. It follows on from time on site: at Cabinet d'architecture Anouar Amaoui, working on the construction of the Grand Stade de Tanger, on site supervision, coordination and tender documentation.",
       ],
     },
     cover: "/projects/le-stade-cover.jpg",

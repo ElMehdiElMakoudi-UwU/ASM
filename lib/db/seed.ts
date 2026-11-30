@@ -9,8 +9,17 @@ import { db } from "@/lib/db/client";
  * an empty table, so each batch is inserted once into an existing database
  * and recorded in `seed_batches`. Recording it means a project later deleted
  * in /admin is not brought back on the next boot.
+ *
+ * A batch can also `refresh` fields of projects already in the database from
+ * the seed copy, once, for corrections that must reach the live site.
  */
-const seedBatches: { id: string; slugs: string[]; first?: boolean }[] = [
+type RefreshField = "location" | "role" | "body";
+const seedBatches: {
+  id: string;
+  slugs?: string[];
+  first?: boolean;
+  refresh?: { slug: string; fields: RefreshField[] }[];
+}[] = [
   {
     id: "2026-11-housing",
     slugs: ["villa-arcades", "tour-ondulee", "residence-piscine", "interieurs-villa"],
@@ -18,6 +27,15 @@ const seedBatches: { id: string; slugs: string[]; first?: boolean }[] = [
   // The lead project: placed at the top of the register, so it also opens
   // the homepage slideshow.
   { id: "2026-11-alma", slugs: ["alma-marrakech"], first: true },
+  // Alma confirmed as his project, in Marrakech; Le stade's site work credited
+  // to the practice he was with at the time.
+  {
+    id: "2026-11-corrections",
+    refresh: [
+      { slug: "alma-marrakech", fields: ["location", "role"] },
+      { slug: "le-stade", fields: ["body"] },
+    ],
+  },
 ];
 
 /**
@@ -67,6 +85,15 @@ export function seedIfEmpty() {
         featured: p.featured ? 1 : 0,
         sort_order: i,
       });
+    const refreshFields = (p: (typeof seedProjects)[number], fields: RefreshField[]) => {
+      for (const f of fields) {
+        const [fr, en] =
+          f === "body"
+            ? [JSON.stringify(p.body.fr), JSON.stringify(p.body.en)]
+            : [p[f].fr, p[f].en];
+        db.prepare(`UPDATE projects SET ${f}_fr = ?, ${f}_en = ? WHERE slug = ?`).run(fr, en, p.slug);
+      }
+    };
     const insertMany = db.transaction((rows: typeof seedProjects) => {
       rows.forEach((p, i) => insertOne(p, i));
     });
@@ -90,13 +117,17 @@ export function seedIfEmpty() {
         let first = lo - 1;
         for (const batch of seedBatches) {
           if (applied.has(batch.id)) continue;
-          const rows = batch.slugs
+          const rows = (batch.slugs ?? [])
             .map((slug) => seedProjects.find((x) => x.slug === slug))
             .filter((p) => p !== undefined);
           if (batch.first) {
             [...rows].reverse().forEach((p) => insertOne(p, first--));
           } else {
             rows.forEach((p) => insertOne(p, last++));
+          }
+          for (const { slug, fields } of batch.refresh ?? []) {
+            const p = seedProjects.find((x) => x.slug === slug);
+            if (p) refreshFields(p, fields);
           }
           markBatch.run(batch.id);
         }
