@@ -441,8 +441,8 @@ export const principles: { title: I18nText; body: I18nText }[] = [
   {
     title: { fr: "Le site donne le parti", en: "The site gives the parti" },
     body: {
-      fr: "La pente du M'hannech, le front de mer d'Azla, les usages d'une place les jours de fête : dans chaque projet, la contrainte relevée sur le terrain précède le dessin et le décide.",
-      en: "The slope at M'hannech, the sea frontage at Azla, the uses of a square on feast days: in every project the constraint surveyed on the ground comes before the drawing, and settles it.",
+      fr: "Le front de mer d'Azla, un stade vide hors des soirs de match, cent quinze lots aux portes de Marrakech : dans chaque projet, la contrainte relevée sur le terrain précède le dessin et le décide.",
+      en: "The sea frontage at Azla, a stadium empty outside match nights, a hundred and fifteen plots on the edge of Marrakech: in every project the constraint surveyed on the ground comes before the drawing, and settles it.",
     },
   },
   {

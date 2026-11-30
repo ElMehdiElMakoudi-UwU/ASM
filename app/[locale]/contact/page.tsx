@@ -41,13 +41,13 @@ export default async function ContactPage({
   // Beside the brief: one picture per type of project (same order as
   // dict.contact.subjectOptions), then the default.
   const sideImages = [
-    "/projects/dar-el-hayat-cover.jpg",
-    "/projects/hotel-azla-cover.jpg",
+    "/projects/villa-arcades-cover.jpg",
+    "/projects/alma-marrakech-cover.jpg",
     "/projects/gare-routiere-cover.jpg",
     "/projects/le-stade-04.jpg",
     "/projects/centre-de-sante-cover.jpg",
-    "/projects/hybride-urbain-cover.jpg",
-    "/projects/cinquieme-facade-cover.jpg",
+    "/projects/alma-marrakech-05.jpg",
+    "/projects/interieurs-villa-cover.jpg",
     "/hero.jpg",
   ];
 

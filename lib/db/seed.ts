@@ -13,12 +13,13 @@ import { db } from "@/lib/db/client";
  * A batch can also `refresh` fields of projects already in the database from
  * the seed copy, once, for corrections that must reach the live site.
  */
-type RefreshField = "location" | "role" | "body";
+type RefreshField = "ref" | "location" | "role" | "body";
 const seedBatches: {
   id: string;
   slugs?: string[];
   first?: boolean;
   refresh?: { slug: string; fields: RefreshField[] }[];
+  remove?: string[];
 }[] = [
   {
     id: "2026-11-housing",
@@ -35,6 +36,16 @@ const seedBatches: {
       { slug: "alma-marrakech", fields: ["location", "role"] },
       { slug: "le-stade", fields: ["body"] },
     ],
+  },
+  // Four projects judged below the level of the site, taken out; the
+  // remaining ones renumbered 01–09 in register order.
+  {
+    id: "2026-11-trim",
+    remove: ["cinquieme-facade", "hybride-urbain", "dar-el-hayat", "parking-sous-sol"],
+    refresh: [
+      "alma-marrakech", "le-stade", "hotel-azla", "gare-routiere", "centre-de-sante",
+      "villa-arcades", "tour-ondulee", "residence-piscine", "interieurs-villa",
+    ].map((slug) => ({ slug, fields: ["ref"] as RefreshField[] })),
   },
 ];
 
@@ -87,6 +98,10 @@ export function seedIfEmpty() {
       });
     const refreshFields = (p: (typeof seedProjects)[number], fields: RefreshField[]) => {
       for (const f of fields) {
+        if (f === "ref") {
+          db.prepare("UPDATE projects SET ref = ? WHERE slug = ?").run(p.ref, p.slug);
+          continue;
+        }
         const [fr, en] =
           f === "body"
             ? [JSON.stringify(p.body.fr), JSON.stringify(p.body.en)]
@@ -124,6 +139,9 @@ export function seedIfEmpty() {
             [...rows].reverse().forEach((p) => insertOne(p, first--));
           } else {
             rows.forEach((p) => insertOne(p, last++));
+          }
+          for (const slug of batch.remove ?? []) {
+            db.prepare("DELETE FROM projects WHERE slug = ?").run(slug);
           }
           for (const { slug, fields } of batch.refresh ?? []) {
             const p = seedProjects.find((x) => x.slug === slug);

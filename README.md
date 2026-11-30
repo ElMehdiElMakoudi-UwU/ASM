@@ -45,11 +45,11 @@ evidenced.
 
 ### Still to confirm with the architect
 
-- **`year`** on every project except *Le stade*. The studio semesters (S6, S8,
-  S9, S10) give the sequence but not the date; the years currently shown are
-  inferred from his 2019–2024 studies.
-- **`location`** for *Dar el hayat* and *Parking sous-sol*, shown as "Nord du
-  Maroc" because the portfolio does not name the sites.
+- **`year`** on the portfolio projects other than *Le stade*. The studio
+  semesters (S8, S10) give the sequence but not the date; the years currently
+  shown are inferred from his 2019–2024 studies.
+- **`location`, `year`, `frame`, `role`** for *Villa aux arcades*, *Tour
+  ondulée*, *Résidence et piscine* and *Intérieurs de villa*, left empty.
 - **`lib/site.ts`**: the street address, the Ordre National des Architectes
   number, the LinkedIn URL, and the production domain. Each is an empty string
   and is hidden by the interface rather than rendered as a placeholder — never

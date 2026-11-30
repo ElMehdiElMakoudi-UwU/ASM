@@ -50,7 +50,7 @@ export default async function ProjectsPage({
         </p>
       </section>
       <ProjectsIndex projects={projects} locale={locale} />
-      <FinalCta locale={locale} image="/projects/hybride-urbain-cover.jpg" />
+      <FinalCta locale={locale} image="/projects/alma-marrakech-04.jpg" />
     </>
   );
 }

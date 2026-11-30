@@ -118,7 +118,7 @@ export default async function StudioPage({
         </dl>
       </section>
 
-      <FinalCta locale={locale} image="/projects/dar-el-hayat-01.jpg" />
+      <FinalCta locale={locale} image="/projects/interieurs-villa-01.jpg" />
     </>
   );
 }

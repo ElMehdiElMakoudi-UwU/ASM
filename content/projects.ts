@@ -1,19 +1,18 @@
 import type { I18nList, I18nText } from "@/lib/i18n";
 
 /**
- * The eight projects of Souhail Mharrech's "Selected works 2026" portfolio.
- *
- * Every description here is drawn from his own text in that document. Nothing
+ * Souhail Mharrech's projects. Le stade, Hôtel 5 étoiles, Gare routière and
+ * Centre de santé come from his "Selected works 2026" portfolio; every
+ * description of those is drawn from his own text in that document. Nothing
  * is invented — in particular there are no surfaces, budgets or client names,
  * because the portfolio gives none.
  *
- * TODO — confirm with the architect. These are inferred, not documented:
- *   · `year` for every project except Le stade (his PFE, promotion July 2025).
- *     The studio semesters (S6, S8, S9, S10) give the sequence but not the date.
- *   · `location` for Dar el hayat and Parking sous-sol, shown as "Nord du Maroc"
- *     because the portfolio does not name the site.
+ * TODO — confirm with the architect: `year` for the portfolio projects other
+ * than Le stade (his PFE, promotion July 2025) is inferred from the studio
+ * semesters, not documented.
  *
- * Projects 09–12 come from renders supplied separately, outside the portfolio
+ * Villa aux arcades, Tour ondulée, Résidence et piscine and Intérieurs de villa
+ * come from renders supplied separately, outside the portfolio
  * document. Their text describes only what the images show; location, year,
  * frame and role are left empty (the site hides empty facts) until the
  * architect confirms them.
@@ -78,7 +77,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "alma-marrakech",
-    ref: "13",
+    ref: "01",
     title: "Alma Marrakech",
     category: "housing",
     programme: {
@@ -128,7 +127,7 @@ export const projects: Project[] = [
   },
   {
     slug: "le-stade",
-    ref: "01",
+    ref: "02",
     title: "Le stade",
     category: "equipment",
     programme: {
@@ -167,7 +166,7 @@ export const projects: Project[] = [
   },
   {
     slug: "hotel-azla",
-    ref: "02",
+    ref: "03",
     title: "Hôtel 5 étoiles",
     category: "lodging",
     programme: { fr: "Équipement hôtelier", en: "Hotel" },
@@ -198,143 +197,8 @@ export const projects: Project[] = [
     featured: false,
   },
   {
-    slug: "cinquieme-facade",
-    ref: "03",
-    title: "5ème façade",
-    category: "equipment",
-    programme: {
-      fr: "École de deuxième chance",
-      en: "Second-chance school",
-    },
-    location: { fr: "M'hannech, Tétouan", en: "M'hannech, Tétouan" },
-    year: "2022",
-    frame: { fr: "Atelier S6", en: "Studio S6" },
-    role: { fr: "Projet individuel", en: "Individual project" },
-    summary: {
-      fr: "La toiture rendue au public : un passage entre deux quartiers que la topographie sépare.",
-      en: "The roof given back to the public: a route between two districts the topography keeps apart.",
-    },
-    body: {
-      fr: [
-        "Le point fort du site est sa topographie, et c'est aussi son problème : la pente forme une limite entre l'est et l'ouest du M'hannech, deux sous-quartiers importants qui communiquent mal.",
-        "Le projet fait de l'école le franchissement qui manquait. Une liaison publique traverse la parcelle et passe sur le bâtiment — la cinquième façade, la toiture, devient sol praticable et rend au quartier le terrain que l'équipement occupe.",
-        "Reste la question difficile : établir ce passage sans compromettre la sécurité ni l'intimité de l'établissement. Les deux régimes, l'école et la rue, sont tenus séparés en section plutôt qu'en plan.",
-      ],
-      en: [
-        "The site's strength is its topography, and that is also its problem: the slope forms a boundary between east and west M'hannech, two substantial districts that connect poorly.",
-        "The project makes the school the crossing that was missing. A public route runs through the plot and over the building — the fifth façade, the roof, becomes walkable ground and gives the neighbourhood back the land the school occupies.",
-        "The hard part is establishing that route without compromising the security or the privacy of the school. The two regimes, school and street, are kept apart in section rather than in plan.",
-      ],
-    },
-    cover: "/projects/cinquieme-facade-cover.jpg",
-    gallery: [
-      { src: "/projects/cinquieme-facade-01.jpg", shape: "plan", caption: { fr: "Plan masse", en: "Masterplan" } },
-    ],
-    featured: false,
-  },
-  {
-    slug: "hybride-urbain",
-    ref: "04",
-    title: "L'hybride urbain",
-    category: "urban",
-    programme: { fr: "Projet urbain", en: "Urban project" },
-    location: { fr: "Médina et Ensanche, Tétouan", en: "Medina and Ensanche, Tétouan" },
-    year: "2024",
-    frame: { fr: "Atelier S9", en: "Studio S9" },
-    role: { fr: "Travail en binôme", en: "Work in a pair" },
-    summary: {
-      fr: "Coudre la Médina à l'Ensanche par un vide : une centrale verte dans un quartier qui n'en a pas.",
-      en: "Stitching the Medina to the Ensanche with a void: a green heart in a district that has none.",
-    },
-    body: {
-      fr: [
-        "Tétouan juxtapose deux tissus urbains qui ne se ressemblent pas et ne se parlent guère : la Médina et l'Ensanche. Le projet cherche à les marier plutôt qu'à les opposer.",
-        "L'Hybride urbain s'installe entre les deux comme une centrale verte, dans un quartier dépourvu d'espaces plantés et de lieux de repos au calme. Le vide devient l'élément de liaison : c'est lui qui appartient aux deux côtés.",
-        "Le projet mêle les activités et les publics — un passage, un parc, des équipements — et s'appuie sur la topographie pour relier des niveaux que la ville avait laissés séparés.",
-      ],
-      en: [
-        "Tétouan sets two unlike urban fabrics side by side, and they barely speak: the Medina and the Ensanche. The project tries to marry them rather than oppose them.",
-        "The Urban Hybrid sits between the two as a green heart, in a district with no planted space and nowhere quiet to stop. The void becomes the connective element: it is the part that belongs to both sides.",
-        "The project mixes uses and publics — a route, a park, facilities — and works with the topography to link levels the city had left apart.",
-      ],
-    },
-    cover: "/projects/hybride-urbain-cover.jpg",
-    gallery: [
-      { src: "/projects/hybride-urbain-02.jpg", shape: "tall", caption: { fr: "La passerelle et le parc", en: "The footbridge and the park" } },
-      { src: "/projects/hybride-urbain-03.jpg", shape: "tall", caption: { fr: "Le parc, la Médina en fond", en: "The park, with the Medina behind" } },
-      { src: "/projects/hybride-urbain-01.jpg", shape: "wide", caption: { fr: "Le téléphérique et le franchissement", en: "The cable car and the crossing" } },
-      { src: "/projects/hybride-urbain-04.jpg", shape: "plan", caption: { fr: "Coupe axonométrique sur le programme", en: "Axonometric section through the programme" } },
-    ],
-    featured: true,
-  },
-  {
-    slug: "dar-el-hayat",
-    ref: "05",
-    title: "Dar el hayat",
-    category: "lodging",
-    programme: { fr: "Hébergement et résidence", en: "Accommodation and residence" },
-    location: { fr: "Nord du Maroc", en: "Northern Morocco" },
-    year: "2024",
-    frame: { fr: "Projet de stage · consultation", en: "Work placement · competition entry" },
-    role: { fr: "Conception", en: "Design" },
-    summary: {
-      fr: "Un patio central pour se protéger du dehors, et une progression de la rue jusqu'au calme des chambres.",
-      en: "A central patio to shut out the street, and a progression from the road to the quiet of the rooms.",
-    },
-    body: {
-      fr: [
-        "La consultation demandait d'offrir aux usagers les meilleures conditions possibles. Le projet se protège de l'extérieur en s'ouvrant vers l'intérieur : un patio central autour duquel tout s'organise.",
-        "Les espaces publics sont regroupés près de l'accès principal pour que la circulation reste courte et lisible. Les chambres, elles, sont reportées au fond de la parcelle : on y arrive après un parcours, et elles gardent leur intimité et leur tranquillité.",
-        "L'entrée se fait en chicane, la symétrie est marquée par le parcours de l'eau, et les hauteurs sont modulées pour répondre au programme — une résidence de quatre niveaux à l'est, des vues dégagées vers le sud et la forêt au loin, et des décrochements qui protègent du vis-à-vis avec les voisins.",
-      ],
-      en: [
-        "The brief asked for the best possible conditions for users. The project shuts out the surroundings by opening inwards: a central patio around which everything is arranged.",
-        "Public spaces are gathered near the main entrance so circulation stays short and legible. The rooms are pushed to the back of the plot: you reach them after a journey, and they keep their privacy and their quiet.",
-        "Entry is on a dog-leg, the axis is marked by the run of water, and heights are modulated to suit the brief — a four-storey residence to the east, open views south towards the forest, and steps in the massing that shield the rooms from the neighbours.",
-      ],
-    },
-    cover: "/projects/dar-el-hayat-cover.jpg",
-    gallery: [
-      { src: "/projects/dar-el-hayat-01.jpg", shape: "wide", caption: { fr: "Les jardins créés entre les volumes", en: "The gardens made between the volumes" } },
-      { src: "/projects/dar-el-hayat-02.jpg", shape: "wide", caption: { fr: "L'accueil, près de l'accès principal", en: "Reception, close to the main entrance" } },
-    ],
-    featured: true,
-  },
-  {
-    slug: "parking-sous-sol",
-    ref: "06",
-    title: "Parking sous-sol",
-    category: "urban",
-    programme: { fr: "Parking en sous-sol", en: "Underground car park" },
-    location: { fr: "Nord du Maroc", en: "Northern Morocco" },
-    year: "2024",
-    frame: { fr: "Projet de stage · consultation", en: "Work placement · competition entry" },
-    role: { fr: "Conception", en: "Design" },
-    summary: {
-      fr: "Enterrer le stationnement sans confisquer la place : l'Achoura et la prière de l'Aïd continuent au-dessus.",
-      en: "Burying the parking without taking the square: Achoura and the Eid prayer carry on above it.",
-    },
-    body: {
-      fr: [
-        "La consultation portait sur la réalisation d'un parking en sous-sol. La contrainte réelle n'était pas le stationnement mais ce qu'il y a dessus : une place publique et tous les usages qu'elle porte.",
-        "L'étude a donc commencé par relever ces usages plutôt que par dessiner des places de voiture — l'occupation ordinaire de la place, le rassemblement de l'Achoura, la prière de l'Aïd. Chacun impose une emprise libre différente.",
-        "Le projet place les circulations verticales et les émergences techniques là où elles ne coupent aucun de ces usages, et laisse la place se refermer sur elle-même une fois le chantier fini.",
-      ],
-      en: [
-        "The brief was for an underground car park. The real constraint was not the parking but what sits on top of it: a public square and everything it carries.",
-        "So the study began by surveying those uses rather than drawing car bays — the square on an ordinary day, the Achoura gathering, the Eid prayer. Each one demands a different clear area.",
-        "The project puts the vertical circulation and the plant emerging at ground level where they interrupt none of those uses, and lets the square close over itself once the works are done.",
-      ],
-    },
-    cover: "/projects/parking-sous-sol-cover.jpg",
-    gallery: [
-      { src: "/projects/parking-sous-sol-02.jpg", shape: "wide", caption: { fr: "L'entrée du parking", en: "The car park entrance" } },
-    ],
-    featured: false,
-  },
-  {
     slug: "gare-routiere",
-    ref: "07",
+    ref: "04",
     title: "Gare routière",
     category: "reuse",
     programme: {
@@ -375,7 +239,7 @@ export const projects: Project[] = [
   },
   {
     slug: "centre-de-sante",
-    ref: "08",
+    ref: "05",
     title: "Centre de santé",
     category: "equipment",
     programme: {
@@ -412,7 +276,7 @@ export const projects: Project[] = [
   },
   {
     slug: "villa-arcades",
-    ref: "09",
+    ref: "06",
     title: "Villa aux arcades",
     category: "housing",
     programme: { fr: "Villa", en: "Private house" },
@@ -442,7 +306,7 @@ export const projects: Project[] = [
   },
   {
     slug: "tour-ondulee",
-    ref: "10",
+    ref: "07",
     title: "Tour ondulée",
     category: "housing",
     programme: {
@@ -475,7 +339,7 @@ export const projects: Project[] = [
   },
   {
     slug: "residence-piscine",
-    ref: "11",
+    ref: "08",
     title: "Résidence et piscine",
     category: "housing",
     programme: { fr: "Résidence de logements", en: "Apartment building" },
@@ -505,7 +369,7 @@ export const projects: Project[] = [
   },
   {
     slug: "interieurs-villa",
-    ref: "12",
+    ref: "09",
     title: "Intérieurs de villa",
     category: "housing",
     programme: { fr: "Architecture intérieure", en: "Interior architecture" },

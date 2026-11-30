@@ -15,8 +15,8 @@ import { isLocale, type Locale } from "@/lib/i18n";
 
 /** One picture per line of work, for the image that follows the pointer. */
 const serviceImages: Record<string, string> = {
-  architecture: "/projects/dar-el-hayat-cover.jpg",
-  urbanism: "/projects/hybride-urbain-cover.jpg",
+  architecture: "/projects/villa-arcades-cover.jpg",
+  urbanism: "/projects/alma-marrakech-02.jpg",
   management: "/projects/le-stade-04.jpg",
   visualisation: "/projects/centre-de-sante-01.jpg",
 };
