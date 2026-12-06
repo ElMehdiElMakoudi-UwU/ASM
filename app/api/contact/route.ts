@@ -8,7 +8,7 @@ export const runtime = "nodejs";
  * (and in the host's environment) to switch the form on:
  *   RESEND_API_KEY   — key from resend.com
  *   CONTACT_TO       — inbox that receives the enquiries
- *   CONTACT_FROM     — verified sender, e.g. "ASM <site@asm-architectes.ma>"
+ *   CONTACT_FROM     — verified sender, e.g. "ASM <site@ateliersouhailmharrech.com>"
  * Until they are set, submissions are logged in development and refused in
  * production, so the form never silently drops an enquiry.
  */

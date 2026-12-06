@@ -53,7 +53,7 @@ export default async function ContactPage({
 
   return (
     <>
-      <Brief locale={locale} whatsappNumber={site.whatsappNumber} sideImages={sideImages} />
+      <Brief locale={locale} whatsappNumber={site.whatsappNumber} email={site.email} sideImages={sideImages} />
 
       <section className="section wrap light">
         <span className="eyebrow">{c.title[locale]}</span>

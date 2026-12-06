@@ -20,10 +20,13 @@ type Status = "idle" | "sending" | "sent" | "error";
 export function Brief({
   locale,
   whatsappNumber,
+  email,
   sideImages,
 }: {
   locale: Locale;
   whatsappNumber: string;
+  /** The studio's address, offered if sending fails. */
+  email: string;
   /** One image per project type (same order as the options), plus a default last. */
   sideImages: string[];
 }) {
@@ -325,7 +328,7 @@ export function Brief({
                   </div>
                   {status === "error" && (
                     <p className="brief-err" role="alert">
-                      {c.errorGeneric[locale]}
+                      {c.errorGeneric[locale]} <a href={`mailto:${email}`}>{email}</a>.
                     </p>
                   )}
                 </>

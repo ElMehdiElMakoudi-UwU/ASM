@@ -176,9 +176,9 @@ Copy `.env.example` to `.env.local` and fill in:
 
 ```
 RESEND_API_KEY=…                              # from resend.com
-CONTACT_TO=contact@asm-architectes.ma         # inbox that receives enquiries
-CONTACT_FROM=ASM <site@asm-architectes.ma>    # a sender on a verified domain
-NEXT_PUBLIC_SITE_URL=https://www.asm-architectes.ma
+CONTACT_TO=contact@ateliersouhailmharrech.com # inbox that receives enquiries
+CONTACT_FROM=ASM <site@ateliersouhailmharrech.com> # a sender on a verified domain
+NEXT_PUBLIC_SITE_URL=https://ateliersouhailmharrech.com
 ```
 
 Until those are set, submissions are logged to the console in development and

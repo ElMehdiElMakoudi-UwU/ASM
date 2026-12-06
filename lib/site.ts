@@ -28,8 +28,8 @@ export const site = {
     /** TODO: the portfolio gives a handle, not a URL. Hidden until confirmed. */
     linkedin: "",
   },
-  /** TODO: set to the production domain before launch. */
-  url: "https://www.asm-architectes.ma",
+  /** The production domain. */
+  url: "https://ateliersouhailmharrech.com",
   /**
    * TODO: the architect is registered with the Ordre National des Architectes —
    * add the actual number here and it appears in the footer. Never invent one.

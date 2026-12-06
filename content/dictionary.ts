@@ -165,8 +165,8 @@ export const dict = {
       en: "Message received. We will come back to you within two working days.",
     },
     errorGeneric: {
-      fr: "L'envoi a échoué. Écrivez-nous directement à contact@asm-architectes.ma.",
-      en: "Sending failed. Write to us directly at contact@asm-architectes.ma.",
+      fr: "L'envoi a échoué. Écrivez-nous directement à",
+      en: "Sending failed. Write to us directly at",
     },
     errorName: { fr: "Indiquez votre nom.", en: "Enter your name." },
     errorEmail: { fr: "Indiquez une adresse e-mail valide.", en: "Enter a valid email address." },

@@ -25,7 +25,7 @@ COPY . .
 # NEXT_PUBLIC_* values are inlined at build time, and sitemap.xml / robots.txt
 # are generated during the build — so the production URL must be a build arg,
 # not just a runtime variable. Set it in Coolify's Build Variables.
-ARG NEXT_PUBLIC_SITE_URL=https://www.asm-architectes.ma
+ARG NEXT_PUBLIC_SITE_URL=https://ateliersouhailmharrech.com
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 ENV NEXT_TELEMETRY_DISABLED=1
 
