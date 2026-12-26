@@ -4,12 +4,12 @@ import path from "node:path";
 import { NextResponse } from "next/server";
 import sharp from "sharp";
 import { requireAdmin } from "@/lib/require-admin";
+import { UPLOAD_DIR } from "@/lib/uploads";
 
 export const runtime = "nodejs";
 
 const MAX_BYTES = 15 * 1024 * 1024;
 const MAX_EDGE = 3000;
-const UPLOAD_DIR = path.join(process.cwd(), "public", "uploads");
 
 export async function POST(request: Request) {
   const unauthorized = await requireAdmin(request);

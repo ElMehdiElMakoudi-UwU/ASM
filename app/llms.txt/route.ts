@@ -10,7 +10,7 @@ import { noindex } from "@/lib/site";
  * states who the studio is, where it works and what it does, in both
  * languages, built from the same data as the site.
  */
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export async function GET() {
   if (noindex) return new Response("Not found", { status: 404 });

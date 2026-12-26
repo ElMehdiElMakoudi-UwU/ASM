@@ -3,8 +3,8 @@ import { listProjects } from "@/lib/data";
 import { locales } from "@/lib/i18n";
 import { baseUrl } from "@/lib/seo";
 
-// Re-read hourly so projects added in /admin appear without a redeploy.
-export const revalidate = 3600;
+// Built per request: the build only sees the seed content, not the live database.
+export const dynamic = "force-dynamic";
 
 function alternates(path: string) {
   return {

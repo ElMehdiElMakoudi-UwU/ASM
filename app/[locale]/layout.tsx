@@ -9,7 +9,7 @@ import { Dock } from "@/components/site/dock";
 import { SiteMotion } from "@/components/site/site-motion";
 import { dict } from "@/content/dictionary";
 import { getSettings } from "@/lib/data";
-import { isLocale, locales, type Locale } from "@/lib/i18n";
+import { isLocale, type Locale } from "@/lib/i18n";
 import { noindex } from "@/lib/site";
 import { baseUrl, defaultOgImage, jsonLd, languageAlternates, siteGraph, studioDescription } from "@/lib/seo";
 import "../globals.css";
@@ -35,8 +35,13 @@ const mono = IBM_Plex_Mono({
   display: "swap",
 });
 
-export async function generateStaticParams() {
-  return locales.map((locale) => ({ locale }));
+/**
+ * Nothing is prerendered: the build has no access to the live database, so its
+ * pages would show the seed content after every deploy. Each page is rendered
+ * on its first visit instead, then cached until an admin edit revalidates it.
+ */
+export function generateStaticParams() {
+  return [];
 }
 
 export async function generateMetadata({

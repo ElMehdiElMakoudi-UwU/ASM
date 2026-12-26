@@ -2,13 +2,9 @@ import type { Metadata } from "next";
 import { defaultOgImage, languageAlternates, ogBase } from "@/lib/seo";
 import { Brief } from "@/components/site/brief";
 import { dict } from "@/content/dictionary";
-import { isLocale, locales, type Locale } from "@/lib/i18n";
+import { isLocale, type Locale } from "@/lib/i18n";
 import { whatsappLink } from "@/lib/site";
 import { getSettings } from "@/lib/data";
-
-export async function generateStaticParams() {
-  return locales.map((locale) => ({ locale }));
-}
 
 export async function generateMetadata({
   params,

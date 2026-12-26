@@ -5,11 +5,7 @@ import { Lines } from "@/components/site/lines";
 import { ProjectsIndex } from "@/components/site/projects-index";
 import { dict } from "@/content/dictionary";
 import { listProjects } from "@/lib/data";
-import { isLocale, locales, type Locale } from "@/lib/i18n";
-
-export async function generateStaticParams() {
-  return locales.map((locale) => ({ locale }));
-}
+import { isLocale, type Locale } from "@/lib/i18n";
 
 export async function generateMetadata({
   params,

@@ -6,11 +6,7 @@ import { FinalCta } from "@/components/site/final-cta";
 import { Lines } from "@/components/site/lines";
 import { dict, figures, principles } from "@/content/dictionary";
 import { getSettings } from "@/lib/data";
-import { isLocale, locales, type Locale } from "@/lib/i18n";
-
-export async function generateStaticParams() {
-  return locales.map((locale) => ({ locale }));
-}
+import { isLocale, type Locale } from "@/lib/i18n";
 
 export async function generateMetadata({
   params,

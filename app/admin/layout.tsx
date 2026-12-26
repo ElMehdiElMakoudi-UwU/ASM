@@ -2,6 +2,10 @@ import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import "../globals.css";
 import { AdminNav } from "@/components/admin/admin-nav";
 
+// Without this the pages are frozen at build time, and saving the settings form
+// would write those old values back over the real ones.
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Backoffice — ASM",
   robots: { index: false, follow: false },

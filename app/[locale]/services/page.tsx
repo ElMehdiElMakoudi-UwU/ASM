@@ -5,11 +5,7 @@ import { FinalCta } from "@/components/site/final-cta";
 import { HorizontalPin } from "@/components/site/horizontal-pin";
 import { Lines } from "@/components/site/lines";
 import { dict, processStages, services } from "@/content/dictionary";
-import { isLocale, locales, type Locale } from "@/lib/i18n";
-
-export async function generateStaticParams() {
-  return locales.map((locale) => ({ locale }));
-}
+import { isLocale, type Locale } from "@/lib/i18n";
 
 export async function generateMetadata({
   params,

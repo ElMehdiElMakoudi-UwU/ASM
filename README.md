@@ -87,7 +87,9 @@ the existing portfolio is lost — after that, those files are just historical
 seed copy and are no longer read by the live site. Public pages read through
 a cached layer (`lib/data.ts`) tagged `"projects"` / `"settings"`; every
 admin edit calls `revalidateTag`, so changes appear on the live site within
-the same request, with no rebuild.
+the same request, with no rebuild. Public pages are never prerendered at build
+time, because the build cannot see the live database: each one is rendered on
+its first visit after a deploy, then cached.
 
 **Setting it up.** Set two env vars before deploying:
 
