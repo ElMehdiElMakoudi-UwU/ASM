@@ -10,13 +10,11 @@ import { PlanLens } from "@/components/site/plan-lens";
 import { dict } from "@/content/dictionary";
 import { categoryLabels, type Category, type GalleryItem } from "@/content/projects";
 import { getProject, listProjects } from "@/lib/data";
-import { isLocale, locales, type Locale } from "@/lib/i18n";
+import { isLocale, type Locale } from "@/lib/i18n";
 
-export async function generateStaticParams() {
-  const projects = await listProjects();
-  return locales.flatMap((locale) =>
-    projects.map((project) => ({ locale, slug: project.slug })),
-  );
+// Empty for the same reason as the layout; declaring it is what lets pages be cached.
+export function generateStaticParams() {
+  return [];
 }
 
 export async function generateMetadata({
