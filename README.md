@@ -225,18 +225,17 @@ The repository ships a `Dockerfile` using Next.js standalone output. In Coolify:
    Without these, every redeploy resets the site to the seed content and
    deletes every photo the client uploaded. A single volume mounted at
    `/app` would also work, but covers more than it needs to.
-9. Attach the domains and let Coolify issue the certificates. The **Domains**
-   field takes all three, separated by commas:
+9. On the application's **Domains** page, add these three with **Add domain**,
+   then redeploy so the proxy picks them up:
 
-   ```
-   https://ateliersouhailmharrech.com,https://www.ateliersouhailmharrech.com,https://asm.emsquare.ma
-   ```
+   - `https://ateliersouhailmharrech.com` — the real site
+   - `https://www.ateliersouhailmharrech.com`
+   - `https://asm.emsquare.ma` — the old address
 
-   The first is the real site. The app itself sends the other two to it with a
-   permanent redirect that keeps the path (`oldHosts` in `next.config.ts`), but
-   only if they are listed here and their DNS points at the server: otherwise
-   the proxy answers 503. Leave **Direction** on "Allow www & non-www";
-   "Redirect to www" would loop.
+   The app sends the last two to the first with a permanent redirect that keeps
+   the path (`oldHosts` in `next.config.ts`), but only if they are listed here
+   and their DNS points at the server: otherwise the proxy answers 503 itself.
+   Leave **www redirect** on "No redirect"; "Redirect to www" would loop.
 
 ### Sending it to the client for a first look
 
