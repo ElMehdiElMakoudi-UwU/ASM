@@ -14,6 +14,8 @@ WORKDIR /app
 # these are that fallback's build toolchain.
 RUN apk add --no-cache python3 make g++
 COPY package.json package-lock.json ./
+# npm ci runs scripts/patch-next.mjs as its postinstall.
+COPY scripts ./scripts
 RUN npm ci
 
 # ---- build ------------------------------------------------------------------
