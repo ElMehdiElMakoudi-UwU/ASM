@@ -26,7 +26,7 @@ import type { I18nList, I18nText } from "@/lib/i18n";
  * sheets supplied in December 2026.
  *
  * TODO — confirm with the architect: his role on Hôtel ESP and on the Asilah
- * residence, whose brochure is credited to Archifusion, and the area of the
+ * residence (credited to Archifusion, as its brochure is), and the area of the
  * Asilah site (the documents give both 5,290 and 5,992 m², so neither is shown).
  */
 
@@ -472,7 +472,7 @@ export const projects: Project[] = [
     },
     location: { fr: "Asilah", en: "Asilah" },
     year: "2026",
-    frame: { fr: "Esquisse architecturale", en: "Sketch design" },
+    frame: { fr: "Esquisse architecturale, Archifusion", en: "Sketch design, Archifusion" },
     role: { fr: "", en: "" },
     summary: {
       fr: "Deux volumes aux terrasses courbes, tournés vers les jardins, les piscines et l'horizon atlantique.",

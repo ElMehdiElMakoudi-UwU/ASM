@@ -52,7 +52,7 @@ do not add any that cannot be evidenced.
 - **`location`, `year`, `frame`, `role`** for *Tour ondulée*, *Résidence et
   piscine* and *Intérieurs de villa*, left empty.
 - **`role`** on *Hôtel ESP* and *Résidence de tourisme* (Asilah), left empty. The
-  Asilah brochure is credited to Archifusion: confirm the role and the credit.
+  Asilah page credits Archifusion, as its brochure does; his role is missing.
 - **`lib/site.ts`**: the street address, the Ordre National des Architectes
   number, the LinkedIn URL, and the production domain. Each is an empty string
   and is hidden by the interface rather than rendered as a placeholder — never
