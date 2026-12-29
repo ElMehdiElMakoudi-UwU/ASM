@@ -11,7 +11,7 @@ import type { I18nList, I18nText } from "@/lib/i18n";
  * than Le stade (his PFE, promotion July 2025) is inferred from the studio
  * semesters, not documented.
  *
- * Villa aux arcades, Tour ondulée, Résidence et piscine and Intérieurs de villa
+ * Tour ondulée, Résidence et piscine and Intérieurs de villa
  * come from renders supplied separately, outside the portfolio
  * document. Their text describes only what the images show; location, year,
  * frame and role are left empty (the site hides empty facts) until the
@@ -20,6 +20,14 @@ import type { I18nList, I18nText } from "@/lib/i18n";
  * Alma Marrakech comes from the "Alma Marrakech — résidence fermée" sketch
  * design dossier (Sept 2026). Every figure here is from that dossier; the
  * architect confirmed it is his project and that it is in Marrakech.
+ *
+ * Casa Luma (first published as "Villa aux arcades", hence the slug), Hôtel ESP,
+ * Résidence de tourisme and the figures of Hôtel Azla come from the project
+ * sheets supplied in December 2026.
+ *
+ * TODO — confirm with the architect: his role on Hôtel ESP and on the Asilah
+ * residence (credited to Archifusion, as its brochure is), and the area of the
+ * Asilah site (the documents give both 5,290 and 5,992 m², so neither is shown).
  */
 
 /**
@@ -130,13 +138,13 @@ export const projects: Project[] = [
   {
     slug: "villa-arcades",
     ref: "02",
-    title: "Villa aux arcades",
+    title: "Casa Luma",
     category: "housing",
-    programme: { fr: "Villa", en: "Private house" },
-    location: { fr: "", en: "" },
-    year: "",
-    frame: { fr: "", en: "" },
-    role: { fr: "", en: "" },
+    programme: { fr: "Villa familiale", en: "Family villa" },
+    location: { fr: "Ksar Sghir", en: "Ksar Sghir" },
+    year: "2026",
+    frame: { fr: "Projet en cours", en: "Ongoing project" },
+    role: { fr: "Conception", en: "Design" },
     summary: {
       fr: "Trois niveaux, trois matières : une arcade enduite, une loggia de pierre sèche, une boîte blanche en porte-à-faux.",
       en: "Three levels, three materials: a rendered arcade, a dry-stone loggia, a white box cantilevered above.",
@@ -146,15 +154,24 @@ export const projects: Project[] = [
         "La maison descend avec le terrain. Au niveau du jardin, une arcade de plein cintre enduite à la chaux ouvre les pièces de jour sur une terrasse en bois et la piscine ; un escalier extérieur longe le mur de clôture pour relier la rue au bas de la parcelle.",
         "Au-dessus, la façade recule : un mur de pierre sèche percé de baies cintrées, protégé par un garde-corps vitré, forme une loggia habitée où l'on mange dehors. Le dernier niveau est une boîte blanche aux angles arrondis qui déborde et abrite à son tour une terrasse sous une sous-face en bois.",
         "Les arcs et la pierre viennent du vocabulaire méditerranéen ; l'empilement des niveaux en retrait et en avancée, lui, est contemporain.",
+        "La villa, estimée à 350 m² de planchers couverts, réunit un séjour familial, une salle à manger et une cuisine ouverte, puis trois à quatre chambres dont une suite parentale. Bois, pierre, travertin et textiles naturels prolongent à l'intérieur l'écriture des façades, et le séjour s'ouvre sur le jardin, la piscine et la Méditerranée.",
       ],
       en: [
         "The house steps down with the ground. At garden level, a lime-rendered arcade of round arches opens the day rooms onto a timber deck and the pool; an outside stair runs along the boundary wall from the street to the bottom of the plot.",
         "Above, the façade steps back: a dry-stone wall pierced by arched openings, behind a glass balustrade, makes a loggia to live and eat in. The top floor is a white box with rounded corners that overhangs and shelters a terrace of its own beneath a timber soffit.",
         "The arches and the stone come from the Mediterranean vocabulary; the stacking of levels, set back and pushed forward, is contemporary.",
+        "The villa, estimated at 350 m² of covered floor area, brings together a family living room, a dining room and an open kitchen, then three to four bedrooms including a master suite. Timber, stone, travertine and natural textiles carry the language of the façades indoors, and the living room opens onto the garden, the pool and the Mediterranean.",
       ],
     },
     cover: "/projects/villa-arcades-cover.jpg",
-    gallery: [],
+    gallery: [
+      { src: "/projects/villa-arcades-01.jpg", shape: "tall", caption: { fr: "La façade sur le jardin", en: "The garden façade" } },
+      { src: "/projects/villa-arcades-02.jpg", shape: "tall", caption: { fr: "La piscine, lumière matinale", en: "The pool in morning light" } },
+      { src: "/projects/villa-arcades-03.jpg", shape: "tall", caption: { fr: "Détail de façade à l'heure bleue", en: "Façade detail at blue hour" } },
+      { src: "/projects/villa-arcades-04.jpg", shape: "tall", caption: { fr: "Le séjour ouvert sur le jardin", en: "The living room open to the garden" } },
+      { src: "/projects/villa-arcades-05.jpg", shape: "tall", caption: { fr: "La cuisine et son îlot en travertin", en: "The kitchen and its travertine island" } },
+      { src: "/projects/villa-arcades-06.jpg", shape: "tall", caption: { fr: "La suite parentale", en: "The master suite" } },
+    ],
     featured: true,
   },
   {
@@ -262,9 +279,9 @@ export const projects: Project[] = [
   {
     slug: "hotel-azla",
     ref: "06",
-    title: "Hôtel 5 étoiles",
+    title: "Hôtel Azla",
     category: "lodging",
-    programme: { fr: "Équipement hôtelier", en: "Hotel" },
+    programme: { fr: "Hôtel cinq étoiles de 101 unités", en: "Five-star hotel, 101 units" },
     location: { fr: "Azla, Tétouan", en: "Azla, Tétouan" },
     year: "2023",
     frame: { fr: "Atelier S8", en: "Studio S8" },
@@ -278,16 +295,21 @@ export const projects: Project[] = [
         "La parcelle est enclavée entre la courbe de la mer et les montagnes qui ferment l'arrière-plan d'Azla. Son atout est le front de mer ; tout le projet consiste à en tirer le maximum.",
         "D'où le parti : replier la façade principale en zig-zag pour allonger son développé et multiplier les chambres qui voient la mer. Les volumes se décalent ensuite les uns par rapport aux autres pour dégager des terrasses sur le front maritime, et le mouvement de l'ensemble suit celui de l'aménagement de la corniche.",
         "Le règlement fixait le cadre : CUS de 0,4, hauteur maximale de 15 mètres, recul de 4 mètres, parcelle minimale d'un hectare. Une ouverture zénithale éclaire le cœur du bâtiment et un porche marque l'entrée.",
+        "Le programme compte 92 suites et 9 appartements familiaux sur 8 870 m² utiles, en rez-de-chaussée plus trois étages. Restaurant, lounge bar et bar rooftop, spa avec piscine intérieure chauffée, salle de fêtes, salles de conférences et coworking complètent l'hébergement ; 211 places de stationnement sont prévues en sous-sol.",
       ],
       en: [
         "The site is caught between the curve of the sea and the mountains closing the background at Azla. Its asset is the sea frontage, and the whole project is about taking as much of it as possible.",
         "Hence the move: folding the main façade into a zig-zag to lengthen its run and multiply the rooms that see the water. The volumes then step past one another to open terraces towards the sea, and the movement of the whole follows that of the corniche.",
         "Planning set the frame: a plot ratio of 0.4, a 15-metre height limit, a 4-metre setback and a one-hectare minimum plot. A rooflight brings daylight to the core, and a porch marks the entrance.",
+        "The brief counts 92 suites and 9 family apartments over 8,870 m² of usable area, on a ground floor plus three storeys. A restaurant, a lounge bar and a rooftop bar, a spa with a heated indoor pool, a function hall, conference rooms and coworking complete the accommodation, with 211 parking spaces planned in the basement.",
       ],
     },
     cover: "/projects/hotel-azla-cover.jpg",
     gallery: [
       { src: "/projects/hotel-azla-01.jpg", shape: "wide", caption: { fr: "La façade en zig-zag, de nuit", en: "The zig-zag façade at night" } },
+      { src: "/projects/hotel-azla-02.jpg", shape: "wide", caption: { fr: "Le parvis au crépuscule", en: "The forecourt at dusk" } },
+      { src: "/projects/hotel-azla-03.jpg", shape: "wide", caption: { fr: "La façade ondulante", en: "The undulating façade" } },
+      { src: "/projects/hotel-azla-04.jpg", shape: "wide", caption: { fr: "La promenade le long des jardins", en: "The walkway along the gardens" } },
     ],
     featured: true,
   },
@@ -397,6 +419,91 @@ export const projects: Project[] = [
     },
     cover: "/projects/residence-piscine-cover.jpg",
     gallery: [],
+    featured: false,
+  },
+  {
+    slug: "hotel-esp",
+    ref: "10",
+    title: "Hôtel ESP",
+    category: "lodging",
+    programme: {
+      fr: "Hôtel cinq étoiles, commerces et spa",
+      en: "Five-star hotel, shops and spa",
+    },
+    location: { fr: "Tanger", en: "Tangier" },
+    year: "2026",
+    frame: { fr: "Esquisse architecturale", en: "Sketch design" },
+    role: { fr: "", en: "" },
+    summary: {
+      fr: "Un hôtel urbain à deux minutes à pied de la gare TGV de Tanger, couronné d'un lounge et d'une piscine à débordement.",
+      en: "A city hotel two minutes' walk from Tangier's high-speed rail station, crowned by a lounge and an infinity pool.",
+    },
+    body: {
+      fr: [
+        "L'hôtel occupe un terrain de 3 132 m² à proximité immédiate de la gare TGV de Tanger. Il associe dans un même bâtiment l'hébergement haut de gamme, les commerces, le bien-être et la restauration.",
+        "Le socle, habillé de lames aux lignes ondulantes, accueille le lobby, l'administration et la bagagerie, avec un mall, un food court, un restaurant et un bar. Au-dessus, dix-neuf étages et une mezzanine portent les suites hôtelières et les penthouses, derrière des balcons filants aux angles arrondis.",
+        "Un spa, une piscine intérieure et une salle de fitness complètent le séjour. Au sommet, à la cote de 63,20 mètres, le lounge panoramique et la piscine à débordement regardent la ville.",
+      ],
+      en: [
+        "The hotel stands on a 3,132 m² site right by Tangier's high-speed rail station. It brings upscale accommodation, shops, wellness and dining together in a single building.",
+        "The base, clad in slats that follow undulating lines, holds the lobby, administration and luggage room, with a mall, a food court, a restaurant and a bar. Above it, nineteen floors and a mezzanine carry the hotel suites and penthouses, behind continuous balconies with rounded corners.",
+        "A spa, an indoor pool and a gym complete the stay. At the top, at a level of 63.20 metres, the panoramic lounge and the infinity pool look out over the city.",
+      ],
+    },
+    cover: "/projects/hotel-esp-cover.jpg",
+    gallery: [
+      {
+        src: "/projects/hotel-esp-01.jpg",
+        shape: "pair",
+        caption: { fr: "La tour de jour", en: "The tower by day" },
+        pair: { src: "/projects/hotel-esp-02.jpg", caption: { fr: "La tour de nuit", en: "The tower at night" } },
+      },
+      { src: "/projects/hotel-esp-03.jpg", shape: "tall", caption: { fr: "Une suite hôtelière", en: "A hotel suite" } },
+      { src: "/projects/hotel-esp-04.jpg", shape: "tall", caption: { fr: "Le lounge panoramique", en: "The panoramic lounge" } },
+    ],
+    featured: false,
+  },
+  {
+    slug: "residence-asilah",
+    ref: "11",
+    title: "Résidence de tourisme",
+    category: "lodging",
+    programme: {
+      fr: "Résidence touristique de 63 appartements",
+      en: "Holiday residence of 63 apartments",
+    },
+    location: { fr: "Asilah", en: "Asilah" },
+    year: "2026",
+    frame: { fr: "Esquisse architecturale, Archifusion", en: "Sketch design, Archifusion" },
+    role: { fr: "", en: "" },
+    summary: {
+      fr: "Deux volumes aux terrasses courbes, tournés vers les jardins, les piscines et l'horizon atlantique.",
+      en: "Two volumes with curving terraces, turned towards the gardens, the pools and the Atlantic horizon.",
+    },
+    body: {
+      fr: [
+        "À proximité immédiate du littoral d'Asilah, cette résidence de tourisme de classe 2 s'ouvre sur le paysage côtier. Deux blocs reposent sur un socle mixte, et leur implantation ménage entre eux les espaces extérieurs.",
+        "Le programme réunit 63 appartements et 6 commerces sur 12 646 m² de planchers couverts, sous-sol compris : un rez-de-chaussée, une mezzanine et trois étages, avec 96 places de stationnement en sous-sol.",
+        "Les balcons filants, les angles arrondis et les vitrages donnent une lecture continue des façades. Le socle vitré relie l'architecture aux espaces ouverts ; la piscine, les terrasses et la végétation animent le cœur de l'ensemble et orientent les usages vers la mer.",
+      ],
+      en: [
+        "Right by the Asilah shoreline, this class 2 holiday residence opens onto the coastal landscape. Two blocks rest on a mixed-use base, placed so as to keep the outdoor spaces between them.",
+        "The brief brings together 63 apartments and 6 shops over 12,646 m² of covered floor area, basement included: a ground floor, a mezzanine and three storeys, with 96 parking spaces in the basement.",
+        "Continuous balconies, rounded corners and glazing let the façades read as one line. The glazed base ties the architecture to the open spaces; the pool, the terraces and the planting bring the heart of the scheme to life and turn it towards the sea.",
+      ],
+    },
+    cover: "/projects/residence-asilah-cover.jpg",
+    gallery: [
+      { src: "/projects/residence-asilah-01.jpg", shape: "plan", caption: { fr: "Plan masse paysager", en: "Landscape masterplan" } },
+      { src: "/projects/residence-asilah-02.jpg", shape: "wide", caption: { fr: "Vue aérienne : la résidence et le littoral", en: "Aerial view: the residence and the shoreline" } },
+      { src: "/projects/residence-asilah-03.jpg", shape: "wide", caption: { fr: "La façade et son socle vitré", en: "The façade and its glazed base" } },
+      { src: "/projects/residence-asilah-04.jpg", shape: "tall", caption: { fr: "La cour intérieure et la piscine", en: "The inner courtyard and the pool" } },
+      { src: "/projects/residence-asilah-05.jpg", shape: "tall", caption: { fr: "Vue d'ensemble de la piscine", en: "The pool, overall view" } },
+      { src: "/projects/residence-asilah-06.jpg", shape: "wide", caption: { fr: "Terrasse, piscine et vue sur mer", en: "Terrace, pool and sea view" } },
+      { src: "/projects/residence-asilah-07.jpg", shape: "tall", caption: { fr: "Le séjour ouvert sur l'horizon", en: "The living room open to the horizon" } },
+      { src: "/projects/residence-asilah-08.jpg", shape: "tall", caption: { fr: "Chambre et terrasse privative", en: "Bedroom and private terrace" } },
+      { src: "/projects/residence-asilah-09.jpg", shape: "wide", caption: { fr: "L'espace de restauration", en: "The dining area" } },
+    ],
     featured: false,
   },
 ];
