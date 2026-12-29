@@ -3,11 +3,15 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { dict } from "@/content/dictionary";
+import { QuickContact } from "@/components/site/quick-contact";
 import type { Locale } from "@/lib/i18n";
 import type { SiteSettings } from "@/lib/db/settings";
 import { whatsappLink } from "@/lib/site";
 
-/** The floating "talk to the architect" button, with WhatsApp, call and email. */
+/**
+ * The floating "talk to the architect" button, with WhatsApp, call and email.
+ * On phones, a bar with call and WhatsApp takes its place.
+ */
 export function Dock({ locale, settings: site }: { locale: Locale; settings: SiteSettings }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -27,34 +31,37 @@ export function Dock({ locale, settings: site }: { locale: Locale; settings: Sit
   }, [open]);
 
   return (
-    <div ref={ref} className={`dock${open ? " open" : ""}`}>
-      <div className="dock-menu" id="dock-menu" inert={!open}>
-        <a
-          href={whatsappLink(dict.contact.whatsappPrefill[locale], site.whatsappNumber)}
-          target="_blank"
-          rel="noreferrer noopener"
+    <>
+      <QuickContact locale={locale} settings={site} className="dock-bar" />
+      <div ref={ref} className={`dock${open ? " open" : ""}`}>
+        <div className="dock-menu" id="dock-menu" inert={!open}>
+          <a
+            href={whatsappLink(dict.contact.whatsappPrefill[locale], site.whatsappNumber)}
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            {dict.ui.dockWhatsapp[locale]} · {site.whatsappDisplay}
+          </a>
+          <a href={`tel:${site.phoneHref}`}>
+            {dict.ui.dockCall[locale]} · {site.phoneDisplay}
+          </a>
+          <a href={`mailto:${site.email}`}>{dict.ui.dockEmail[locale]}</a>
+          <Link href={`/${locale}/contact`} onClick={() => setOpen(false)}>
+            {dict.ui.dockBrief[locale]}
+          </Link>
+        </div>
+        <button
+          type="button"
+          className="dock-btn"
+          aria-expanded={open}
+          aria-controls="dock-menu"
+          aria-label={dict.ui.dock[locale]}
+          onClick={() => setOpen((v) => !v)}
         >
-          {dict.ui.dockWhatsapp[locale]} · {site.whatsappDisplay}
-        </a>
-        <a href={`tel:${site.phoneHref}`}>
-          {dict.ui.dockCall[locale]} · {site.phoneDisplay}
-        </a>
-        <a href={`mailto:${site.email}`}>{dict.ui.dockEmail[locale]}</a>
-        <Link href={`/${locale}/contact`} onClick={() => setOpen(false)}>
-          {dict.ui.dockBrief[locale]}
-        </Link>
+          <i aria-hidden="true" />
+          <span>{dict.ui.dock[locale]}</span>
+        </button>
       </div>
-      <button
-        type="button"
-        className="dock-btn"
-        aria-expanded={open}
-        aria-controls="dock-menu"
-        aria-label={dict.ui.dock[locale]}
-        onClick={() => setOpen((v) => !v)}
-      >
-        <i aria-hidden="true" />
-        <span>{dict.ui.dock[locale]}</span>
-      </button>
-    </div>
+    </>
   );
 }

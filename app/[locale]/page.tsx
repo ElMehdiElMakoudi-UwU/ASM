@@ -9,6 +9,7 @@ import { Lines } from "@/components/site/lines";
 import { Marquee } from "@/components/site/marquee";
 import { ProcessPath } from "@/components/site/process-path";
 import { ProjectCard } from "@/components/site/project-card";
+import { QuickContact } from "@/components/site/quick-contact";
 import { dict, figures, processStages, services } from "@/content/dictionary";
 import { getFeaturedProjects, getSettings, listProjects } from "@/lib/data";
 import { isLocale, type Locale } from "@/lib/i18n";
@@ -64,7 +65,7 @@ export default async function HomePage({
           {h.heroDisplay[locale]}
         </Lines>
         <div className="hero-foot">
-          <div data-reveal>
+          <div>
             <p className="lede">{h.heroLead[locale]}</p>
             <div className="btn-row">
               <Link className="btn" href={`/${locale}/projects`}>
@@ -75,6 +76,7 @@ export default async function HomePage({
               </Link>
             </div>
           </div>
+          <QuickContact locale={locale} settings={site} className="hero-direct" />
         </div>
       </HeroSlideshow>
 

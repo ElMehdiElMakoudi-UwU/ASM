@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, type ElementType } from "react";
-import { gsap, prefersReducedMotion, ScrollTrigger, whenPageReady } from "@/lib/gsap";
+import { gsap, prefersReducedMotion, ScrollTrigger } from "@/lib/gsap";
 
 const useIso = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -13,22 +13,29 @@ type Phase = "text" | "words" | "lines";
  * The lines are measured once the web font has set the line breaks: the text
  * is first rendered as words, the words are grouped by their vertical offset,
  * then rendered again as masked lines. Everything stays React-owned, so client
- * navigation can unmount it safely. Headings in a hero (`hero`) play when the
- * page is uncovered; the rest play when they scroll into view.
+ * navigation can unmount it safely. They play when they scroll into view.
+ *
+ * A heading on the first screen (`hero`) is plain text with no motion: it can
+ * be read as soon as the HTML arrives, and even a slide delays the measured LCP.
  */
-export function Lines({
-  children,
-  as = "h2",
-  className = "",
-  hero = false,
-  id,
-}: {
+type LinesProps = {
   children: string;
   as?: "h1" | "h2" | "h3" | "p";
   className?: string;
-  hero?: boolean;
   id?: string;
-}) {
+};
+
+export function Lines({ hero = false, ...props }: LinesProps & { hero?: boolean }) {
+  if (!hero) return <MaskedLines {...props} />;
+  const { as: Tag = "h2", className = "", id, children } = props;
+  return (
+    <Tag id={id} className={`${className} hero-title`}>
+      {children}
+    </Tag>
+  );
+}
+
+function MaskedLines({ children, as = "h2", className = "", id }: LinesProps) {
   const Tag = as as ElementType;
   const ref = useRef<HTMLElement>(null);
   const [phase, setPhase] = useState<Phase>("text");
@@ -83,25 +90,19 @@ export function Lines({
       return;
     }
     played.current = true;
-    let tween: gsap.core.Tween | null = null;
-    const play = () => {
-      tween = gsap.to(inner, {
-        y: 0,
-        yPercent: 0,
-        duration: 1.25,
-        ease: "expo.out",
-        stagger: 0.1,
-        delay: hero ? 0.15 : 0,
-        scrollTrigger: hero ? undefined : { trigger: el, start: "top 86%", once: true },
-      });
-    };
-    const cancel = hero ? whenPageReady(play) : (play(), () => {});
+    const tween = gsap.to(inner, {
+      y: 0,
+      yPercent: 0,
+      duration: 1.25,
+      ease: "expo.out",
+      stagger: 0.1,
+      scrollTrigger: { trigger: el, start: "top 86%", once: true },
+    });
     return () => {
-      cancel();
-      tween?.scrollTrigger?.kill();
-      tween?.kill();
+      tween.scrollTrigger?.kill();
+      tween.kill();
     };
-  }, [phase, lines, hero]);
+  }, [phase, lines]);
 
   return (
     <Tag

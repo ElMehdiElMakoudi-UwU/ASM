@@ -131,7 +131,7 @@ export const dict = {
     name: { fr: "Nom", en: "Name" },
     email: { fr: "E-mail", en: "Email" },
     phone: { fr: "Téléphone", en: "Phone" },
-    phoneOptional: { fr: "facultatif", en: "optional" },
+    phoneOrEmail: { fr: "ou e-mail, au choix", en: "or email, either one" },
     subject: { fr: "Nature du projet", en: "Type of project" },
     subjectOptions: {
       fr: [
@@ -170,6 +170,11 @@ export const dict = {
     },
     errorName: { fr: "Indiquez votre nom.", en: "Enter your name." },
     errorEmail: { fr: "Indiquez une adresse e-mail valide.", en: "Enter a valid email address." },
+    errorPhone: { fr: "Indiquez un numéro de téléphone valide.", en: "Enter a valid phone number." },
+    errorContact: {
+      fr: "Laissez un téléphone ou un e-mail, pour que l'atelier puisse vous répondre.",
+      en: "Leave a phone number or an email, so the studio can reply.",
+    },
     errorMessage: {
       fr: "Décrivez votre projet en quelques lignes.",
       en: "Describe your project in a few lines.",

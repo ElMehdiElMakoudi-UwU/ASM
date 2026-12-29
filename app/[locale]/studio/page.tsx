@@ -43,7 +43,7 @@ export default async function StudioPage({
         <Lines as="h1" className="display d-xl" hero>
           {dict.ui.studioHead[locale]}
         </Lines>
-        <p className="lede" data-reveal>
+        <p className="lede">
           {s.lead[locale]}
         </p>
       </section>

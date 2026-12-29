@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { gsap, prefersReducedMotion, whenPageReady } from "@/lib/gsap";
+import { gsap, isSmallScreen, prefersReducedMotion, whenPageReady } from "@/lib/gsap";
 
 export type HeroSlide = {
   src: string;
@@ -18,7 +18,8 @@ const DURATION = 6.5;
 /**
  * Full-screen slideshow: each slide wipes in on a diagonal while the image
  * settles from a slight zoom; the bars at the bottom fill with the time left.
- * The pointer moves the images a little, for depth.
+ * The pointer moves the images a little, for depth. The other slides load
+ * after the first one is up; on phones they load, and move, only on demand.
  */
 export function HeroSlideshow({
   slides,
@@ -32,7 +33,8 @@ export function HeroSlideshow({
   const ref = useRef<HTMLElement>(null);
   const [cur, setCur] = useState(0);
   const [prev, setPrev] = useState<number | null>(null);
-  const [ready, setReady] = useState(false);
+  const [autoplay, setAutoplay] = useState(false);
+  const [loadAll, setLoadAll] = useState(false);
   const bars = useRef<(HTMLElement | null)[]>([]);
   const tween = useRef<gsap.core.Tween | null>(null);
 
@@ -47,14 +49,26 @@ export function HeroSlideshow({
     [],
   );
 
-  useEffect(() => whenPageReady(() => setReady(true)), []);
+  useEffect(() => {
+    if (prefersReducedMotion() || isSmallScreen()) return;
+    let timer = 0;
+    const cancel = whenPageReady(() => {
+      setAutoplay(true);
+      timer = window.setTimeout(() => setLoadAll(true), 2000);
+    });
+    return () => {
+      cancel();
+      window.clearTimeout(timer);
+    };
+  }, []);
 
-  // Progress bar of the current slide; it moves on when full.
+  // Progress bar of the current slide; it moves on when full (or just marks
+  // the slide, without autoplay).
   useEffect(() => {
     bars.current.forEach((b, i) => {
-      if (b) gsap.set(b, { scaleX: i < cur ? 1 : 0 });
+      if (b) gsap.set(b, { scaleX: i < cur || (i === cur && !autoplay) ? 1 : 0 });
     });
-    if (!ready || slides.length < 2 || prefersReducedMotion()) return;
+    if (!autoplay || slides.length < 2) return;
     tween.current?.kill();
     tween.current = gsap.fromTo(
       bars.current[cur],
@@ -69,7 +83,7 @@ export function HeroSlideshow({
     return () => {
       tween.current?.kill();
     };
-  }, [cur, ready, slides.length, go]);
+  }, [cur, autoplay, slides.length, go]);
 
   // Pointer parallax
   useEffect(() => {
@@ -103,15 +117,17 @@ export function HeroSlideshow({
             }}
           >
             <div className="hero-move">
-              <Image
-                src={slide.src}
-                alt={slide.alt}
-                fill
-                sizes="100vw"
-                priority={i === 0}
-                // Restart the settle-in zoom each time the slide comes back.
-                style={i === cur ? undefined : { animation: "none" }}
-              />
+              {(i === 0 || i === cur || i === prev || loadAll) && (
+                <Image
+                  src={slide.src}
+                  alt={slide.alt}
+                  fill
+                  sizes="100vw"
+                  priority={i === 0}
+                  // Restart the settle-in zoom each time the slide comes back.
+                  style={i === cur ? undefined : { animation: "none" }}
+                />
+              )}
             </div>
           </div>
         );

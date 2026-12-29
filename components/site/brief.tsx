@@ -3,11 +3,12 @@
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { Lines } from "@/components/site/lines";
+import { QuickContact } from "@/components/site/quick-contact";
 import { dict } from "@/content/dictionary";
+import { contactErrors } from "@/lib/contact";
+import type { SiteSettings } from "@/lib/db/settings";
 import type { Locale } from "@/lib/i18n";
 import { whatsappLink } from "@/lib/site";
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -19,14 +20,11 @@ type Status = "idle" | "sending" | "sent" | "error";
  */
 export function Brief({
   locale,
-  whatsappNumber,
-  email,
+  settings: site,
   sideImages,
 }: {
   locale: Locale;
-  whatsappNumber: string;
-  /** The studio's address, offered if sending fails. */
-  email: string;
+  settings: SiteSettings;
   /** One image per project type (same order as the options), plus a default last. */
   sideImages: string[];
 }) {
@@ -80,15 +78,19 @@ export function Brief({
     if (at === 2) {
       const fields: string[] = [];
       if (f.name.trim().length < 2) fields.push("name");
-      if (f.email.trim() && !EMAIL_RE.test(f.email.trim())) fields.push("email");
+      fields.push(...contactErrors(f.email.trim(), f.phone.trim()));
       if (f.message.trim().length < 10) fields.push("message");
       if (fields.length) {
         const msg =
           fields[0] === "name"
             ? c.errorName[locale]
-            : fields[0] === "email"
-              ? c.errorEmail[locale]
-              : c.errorMessage[locale];
+            : fields[0] === "message"
+              ? c.errorMessage[locale]
+              : !f.email.trim() && !f.phone.trim()
+                ? c.errorContact[locale]
+                : fields[0] === "phone"
+                  ? c.errorPhone[locale]
+                  : c.errorEmail[locale];
         return { msg, fields };
       }
     }
@@ -125,13 +127,6 @@ export function Brief({
   const waText = [b.waIntro[locale], ...rows.map(([k, v]) => `${k}: ${v}`)].join("\n");
 
   const sendEmail = async () => {
-    if (!EMAIL_RE.test(f.email.trim())) {
-      show(2);
-      setErr(c.errorEmail[locale]);
-      setBad(["email"]);
-      window.setTimeout(() => document.getElementById("brief-email")?.focus(), 60);
-      return;
-    }
     setStatus("sending");
     try {
       const res = await fetch("/api/contact", {
@@ -201,6 +196,7 @@ export function Brief({
       </div>
 
       <form className="brief-main" onSubmit={(e) => e.preventDefault()} noValidate>
+        <QuickContact locale={locale} settings={site} className="btn-row brief-direct" />
         <div className="brief-bar">
           <i style={{ width: `${((at + 1) / total) * 100}%` }} />
         </div>
@@ -277,7 +273,7 @@ export function Brief({
                   {field("city", b.city[locale])}
                   <div className="fields-2">
                     {field("name", c.name[locale], "text", true)}
-                    {field("phone", `${c.phone[locale]} (${c.phoneOptional[locale]})`, "tel")}
+                    {field("phone", `${c.phone[locale]} (${c.phoneOrEmail[locale]})`, "tel")}
                   </div>
                   {field("email", c.email[locale], "email")}
                   {field("message", c.message[locale], "text", true)}
@@ -319,7 +315,7 @@ export function Brief({
                     </button>
                     <a
                       className="btn ghost"
-                      href={whatsappLink(waText, whatsappNumber)}
+                      href={whatsappLink(waText, site.whatsappNumber)}
                       target="_blank"
                       rel="noreferrer noopener"
                     >
@@ -328,7 +324,7 @@ export function Brief({
                   </div>
                   {status === "error" && (
                     <p className="brief-err" role="alert">
-                      {c.errorGeneric[locale]} <a href={`mailto:${email}`}>{email}</a>.
+                      {c.errorGeneric[locale]} <a href={`mailto:${site.email}`}>{site.email}</a>.
                     </p>
                   )}
                 </>

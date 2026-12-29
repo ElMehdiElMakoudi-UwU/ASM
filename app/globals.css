@@ -123,8 +123,7 @@
     color: var(--color-paper);
   }
 
-  /* Hidden for the first-visit threshold splash's duration (see the inline
-     script in <head> and SiteLoader) so the real header logo never shows
+  /* Hidden for the threshold splash's duration (see SiteLoader) so the real header logo never shows
      underneath the animated stand-in. */
   html[data-intro-active] [data-logo-content] {
     visibility: hidden;
@@ -132,8 +131,7 @@
 
   /* ---- Threshold (the splash, see SiteLoader) ----------------------- */
 
-  /* Server-rendered so it covers the first paint, but only shown while the
-     intro is actually running — never without JS or with reduced motion. */
+  /* Only shown while the intro is actually running. */
   html:not([data-intro-active]) .asm-splash {
     display: none;
   }

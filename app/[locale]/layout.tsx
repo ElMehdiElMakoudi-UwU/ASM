@@ -15,15 +15,16 @@ import { baseUrl, defaultOgImage, jsonLd, languageAlternates, siteGraph, studioD
 import "../globals.css";
 import "../site.css";
 
+// `subsets` only chooses what is preloaded; the other alphabets still load on use.
 const display = Geologica({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   axes: ["SHRP"],
   variable: "--font-geologica",
   display: "swap",
 });
 
 const sans = Instrument_Sans({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   variable: "--font-instrument-sans",
   display: "swap",
 });
@@ -32,6 +33,8 @@ const mono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
   variable: "--font-plex-mono",
+  // Only the footer mark and the splash use it.
+  preload: false,
   display: "swap",
 });
 
@@ -108,13 +111,11 @@ export default async function LocaleLayout({
     >
       <head>
         {/* Runs before paint. Marks the page as scripted (so headings and
-            reveals start hidden, ready to animate) or as motion-free; and
-            hides the real logo whenever SiteLoader is about to run its
-            threshold splash (every full page load), so its animated stand-in
-            is never doubled up with the real one. Mirrors SiteLoader's gate. */}
+            reveals below the first screen start hidden, ready to animate) or
+            as motion-free. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var h=document.documentElement;h.classList.add("js");if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){h.classList.add("no-motion")}else{h.setAttribute("data-intro-active","")}}catch(e){}`,
+            __html: `try{var h=document.documentElement;h.classList.add("js");if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("no-motion")}catch(e){}`,
           }}
         />
       </head>

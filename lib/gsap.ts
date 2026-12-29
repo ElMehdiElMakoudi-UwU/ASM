@@ -12,6 +12,11 @@ export function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+/** Phones skip the full-screen curtain and splash: pages open at once. */
+export function isSmallScreen() {
+  return window.matchMedia("(max-width: 720px)").matches;
+}
+
 /**
  * Fired when a page is uncovered: by SiteLoader when the splash hands off, and
  * by PageTransition as its curtain starts to lift.
