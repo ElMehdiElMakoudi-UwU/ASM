@@ -190,6 +190,9 @@ values must be set on the host.
 
 WhatsApp and email need no configuration; they read from `lib/site.ts`.
 
+The privacy page (`/confidentialite`) leaves out what is not confirmed yet: fill
+in `privacyFacts` in `lib/site.ts` (controller, hosting, retention, CNDP number).
+
 ## Deploying to Coolify
 
 The repository ships a `Dockerfile` using Next.js standalone output. In Coolify:

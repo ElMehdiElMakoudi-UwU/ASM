@@ -85,6 +85,7 @@ export function SiteFooter({
         <span>
           © {year} {site.fullName} — {dict.footer.rights[locale]}
         </span>
+        <Link href={`/${locale}/confidentialite`}>{dict.footer.privacy[locale]}</Link>
         {site.ordreNumber && <span>{site.ordreNumber}</span>}
       </div>
     </footer>

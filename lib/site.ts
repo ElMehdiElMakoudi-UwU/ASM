@@ -47,6 +47,21 @@ export const site = {
 } as const;
 
 /**
+ * TODO: facts the privacy page still needs from the architect. Each one is a
+ * full sentence, hidden until it is filled in. Never invent one.
+ */
+export const privacyFacts = {
+  /** Legal name and address of whoever is responsible for the data. */
+  controller: { fr: "", en: "" },
+  /** Who hosts the site, and in which country. */
+  hosting: { fr: "", en: "" },
+  /** How long an enquiry is kept. */
+  retention: { fr: "", en: "" },
+  /** The CNDP declaration or authorisation number. */
+  cndp: { fr: "", en: "" },
+};
+
+/**
  * Set NEXT_PUBLIC_SITE_NOINDEX=true on the Coolify preview so search engines
  * leave it alone. Remove it (or set false) on the real domain at launch.
  * It is read at build time, so a change needs a redeploy.

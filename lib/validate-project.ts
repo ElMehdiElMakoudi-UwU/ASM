@@ -77,5 +77,6 @@ export function parseProjectInput(body: unknown): ProjectInput {
     cover: typeof b.cover === "string" && b.cover ? b.cover : null,
     gallery,
     featured: Boolean(b.featured),
+    draft: Boolean(b.draft),
   };
 }

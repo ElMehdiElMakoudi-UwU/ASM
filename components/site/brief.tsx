@@ -277,6 +277,12 @@ export function Brief({
                   </div>
                   {field("email", c.email[locale], "email")}
                   {field("message", c.message[locale], "text", true)}
+                  <p className="muted" style={{ fontSize: 14 }}>
+                    {c.privacyNotice[locale]}{" "}
+                    <a className="link" href={`/${locale}/confidentialite`} target="_blank">
+                      {dict.privacy.title[locale]}
+                    </a>
+                  </p>
                   <label className="hp" aria-hidden="true">
                     Company
                     <input

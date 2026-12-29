@@ -19,7 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Read from the database, not the seed file, so projects added in /admin
   // are listed too.
   const projects = await listProjects();
-  const pages = ["", "/projects", "/services", "/studio", "/contact"];
+  const pages = ["", "/projects", "/services", "/studio", "/contact", "/confidentialite"];
   const now = new Date();
 
   const staticEntries = locales.flatMap((locale) =>

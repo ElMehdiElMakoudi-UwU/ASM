@@ -61,18 +61,19 @@ export default async function HomePage({
   return (
     <>
       <HeroSlideshow slides={slides} label={ui.heroSlides[locale]}>
-        <Lines as="h1" className="display d-xl" hero>
+        <p className="eyebrow hero-sign">{h.heroSignature[locale]}</p>
+        <Lines as="h1" className="display d-l" hero>
           {h.heroDisplay[locale]}
         </Lines>
         <div className="hero-foot">
           <div>
             <p className="lede">{h.heroLead[locale]}</p>
             <div className="btn-row">
-              <Link className="btn" href={`/${locale}/projects`}>
-                {h.heroCta[locale]} <span className="arr" aria-hidden="true">→</span>
+              <Link className="btn" href={`/${locale}/contact`}>
+                {ui.heroPrimary[locale]} <span className="arr" aria-hidden="true">→</span>
               </Link>
-              <Link className="btn ghost" href={`/${locale}/contact`}>
-                {ui.heroSecondary[locale]}
+              <Link className="btn ghost" href={`/${locale}/projects`}>
+                {h.heroCta[locale]}
               </Link>
             </div>
           </div>

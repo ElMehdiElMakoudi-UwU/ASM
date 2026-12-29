@@ -58,6 +58,8 @@ export type Project = {
   slug: string;
   /** Position in the portfolio. */
   ref: string;
+  /** Kept in /admin only: no page, no listing, not in the sitemap. */
+  draft?: boolean;
   title: string;
   category: Category;
   programme: I18nText;
