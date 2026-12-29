@@ -32,24 +32,27 @@ A visitor landing on `/` is sent to the language their browser asks for.
 
 ## The content
 
-The site is built from Souhail's own "Selected works 2026" portfolio: eight
-projects, the studio biography, and the imagery — all extracted from that PDF
-and rewritten for the web in French and English.
+The site is built from Souhail's own "Selected works 2026" portfolio and
+the project sheets supplied since: the projects, the studio biography and the
+imagery are extracted from those PDFs and rewritten for the web in French and
+English.
 
 **Projects are described honestly.** Each one carries a `frame` (Projet de fin
 d'études · Atelier S8 · Projet de stage) and a `role` (Intégralité du projet ·
 Travail en binôme) rather than a client and a completion status, because that
-is what these projects are. There are no surfaces, budgets or client names
-anywhere, since the portfolio gives none — do not add any that cannot be
-evidenced.
+is what these projects are. Surfaces and unit counts appear only where a
+project's own documents give them, and there are no budgets or client names —
+do not add any that cannot be evidenced.
 
 ### Still to confirm with the architect
 
 - **`year`** on the portfolio projects other than *Le stade*. The studio
   semesters (S8, S10) give the sequence but not the date; the years currently
   shown are inferred from his 2019–2024 studies.
-- **`location`, `year`, `frame`, `role`** for *Villa aux arcades*, *Tour
-  ondulée*, *Résidence et piscine* and *Intérieurs de villa*, left empty.
+- **`location`, `year`, `frame`, `role`** for *Tour ondulée*, *Résidence et
+  piscine* and *Intérieurs de villa*, left empty.
+- **`role`** on *Hôtel ESP* and *Résidence de tourisme* (Asilah), left empty. The
+  Asilah brochure is credited to Archifusion: confirm the role and the credit.
 - **`lib/site.ts`**: the street address, the Ordre National des Architectes
   number, the LinkedIn URL, and the production domain. Each is an empty string
   and is hidden by the interface rather than rendered as a placeholder — never

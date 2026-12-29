@@ -461,9 +461,9 @@ export const principles: { title: I18nText; body: I18nText }[] = [
   },
 ];
 
-export const figures: { value: string; label: I18nText }[] = [
+export const figures = (projectCount: number): { value: string; label: I18nText }[] => [
   { value: "2025", label: { fr: "Promotion, ENA Tétouan", en: "Graduated, ENA Tétouan" } },
-  { value: "08", label: { fr: "Projets au dossier", en: "Projects in the register" } },
+  { value: String(projectCount).padStart(2, "0"), label: { fr: "Projets au dossier", en: "Projects in the register" } },
   { value: "04", label: { fr: "Langues de travail", en: "Working languages" } },
   { value: "05", label: { fr: "Villes d'intervention", en: "Cities served" } },
 ];

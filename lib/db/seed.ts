@@ -22,6 +22,13 @@ const seedBatches: {
   remove?: string[];
   /** Puts these projects first, in this order, ahead of any others. */
   reorder?: string[];
+  /**
+   * Fields to bring up to the seed copy only where they still hold the old
+   * text given here, so anything edited in /admin is kept.
+   */
+  replace?: { slug: string; was: Record<string, string> }[];
+  /** Adds the last n body paragraphs and gallery images of the seed copy. */
+  append?: { slug: string; body: number; gallery: number }[];
 }[] = [
   {
     id: "2026-11-housing",
@@ -62,7 +69,56 @@ const seedBatches: {
       "hotel-azla", "centre-de-sante", "gare-routiere", "residence-piscine",
     ].map((slug) => ({ slug, fields: ["ref", "featured"] as RefreshField[] })),
   },
+  // Two new projects, and the full project sheets of two already on the site:
+  // Villa aux arcades is Casa Luma, Hôtel 5 étoiles is Hôtel Azla.
+  {
+    id: "2026-12-sheets",
+    slugs: ["hotel-esp", "residence-asilah"],
+    replace: [
+      {
+        slug: "villa-arcades",
+        was: {
+          title: "Villa aux arcades", programme_fr: "Villa", programme_en: "Private house",
+          location_fr: "", location_en: "", year: "", frame_fr: "", frame_en: "", role_fr: "", role_en: "",
+        },
+      },
+      {
+        slug: "hotel-azla",
+        was: { title: "Hôtel 5 étoiles", programme_fr: "Équipement hôtelier", programme_en: "Hotel" },
+      },
+    ],
+    append: [
+      { slug: "villa-arcades", body: 1, gallery: 6 },
+      { slug: "hotel-azla", body: 1, gallery: 3 },
+    ],
+  },
 ];
+
+type SeedProject = (typeof seedProjects)[number];
+
+/** A seed project as the columns of its database row. */
+const toRow = (p: SeedProject) => ({
+  slug: p.slug,
+  ref: p.ref,
+  title: p.title,
+  category: p.category,
+  programme_fr: p.programme.fr,
+  programme_en: p.programme.en,
+  location_fr: p.location.fr,
+  location_en: p.location.en,
+  year: p.year,
+  frame_fr: p.frame.fr,
+  frame_en: p.frame.en,
+  role_fr: p.role.fr,
+  role_en: p.role.en,
+  summary_fr: p.summary.fr,
+  summary_en: p.summary.en,
+  body_fr: JSON.stringify(p.body.fr),
+  body_en: JSON.stringify(p.body.en),
+  cover: p.cover,
+  gallery: JSON.stringify(p.gallery),
+  featured: p.featured ? 1 : 0,
+});
 
 /**
  * First boot only: copies the hand-written portfolio and practice details
@@ -88,29 +144,7 @@ export function seedIfEmpty() {
       )
     `);
     const insertOne = (p: (typeof seedProjects)[number], i: number) =>
-      insert.run({
-        slug: p.slug,
-        ref: p.ref,
-        title: p.title,
-        category: p.category,
-        programme_fr: p.programme.fr,
-        programme_en: p.programme.en,
-        location_fr: p.location.fr,
-        location_en: p.location.en,
-        year: p.year,
-        frame_fr: p.frame.fr,
-        frame_en: p.frame.en,
-        role_fr: p.role.fr,
-        role_en: p.role.en,
-        summary_fr: p.summary.fr,
-        summary_en: p.summary.en,
-        body_fr: JSON.stringify(p.body.fr),
-        body_en: JSON.stringify(p.body.en),
-        cover: p.cover,
-        gallery: JSON.stringify(p.gallery),
-        featured: p.featured ? 1 : 0,
-        sort_order: i,
-      });
+      insert.run({ ...toRow(p), sort_order: i });
     const refreshFields = (p: (typeof seedProjects)[number], fields: RefreshField[]) => {
       for (const f of fields) {
         if (f === "ref") {
@@ -127,6 +161,30 @@ export function seedIfEmpty() {
             : [p[f].fr, p[f].en];
         db.prepare(`UPDATE projects SET ${f}_fr = ?, ${f}_en = ? WHERE slug = ?`).run(fr, en, p.slug);
       }
+    };
+    const replaceUnedited = (p: SeedProject, was: Record<string, string>) => {
+      const row: Record<string, unknown> = toRow(p);
+      for (const [column, old] of Object.entries(was)) {
+        db.prepare(`UPDATE projects SET ${column} = ? WHERE slug = ? AND ${column} = ?`).run(row[column], p.slug, old);
+      }
+    };
+    const appendTo = (p: SeedProject, counts: { body: number; gallery: number }) => {
+      const row = db.prepare("SELECT body_fr, body_en, gallery FROM projects WHERE slug = ?").get(p.slug) as
+        | { body_fr: string; body_en: string; gallery: string }
+        | undefined;
+      if (!row) return; // deleted in /admin
+      // Skips what is already there: a row inserted by an earlier batch in this
+      // same boot comes from the current seed and is complete.
+      const add = (json: string, items: unknown[]) => {
+        const current = (JSON.parse(json) as unknown[]).map((x) => JSON.stringify(x));
+        return `[${[...current, ...items.map((x) => JSON.stringify(x)).filter((x) => !current.includes(x))].join(",")}]`;
+      };
+      db.prepare("UPDATE projects SET body_fr = ?, body_en = ?, gallery = ? WHERE slug = ?").run(
+        add(row.body_fr, p.body.fr.slice(-counts.body)),
+        add(row.body_en, p.body.en.slice(-counts.body)),
+        add(row.gallery, p.gallery.slice(-counts.gallery)),
+        p.slug,
+      );
     };
     const insertMany = db.transaction((rows: typeof seedProjects) => {
       rows.forEach((p, i) => insertOne(p, i));
@@ -173,6 +231,14 @@ export function seedIfEmpty() {
           for (const { slug, fields } of batch.refresh ?? []) {
             const p = seedProjects.find((x) => x.slug === slug);
             if (p) refreshFields(p, fields);
+          }
+          for (const { slug, was } of batch.replace ?? []) {
+            const p = seedProjects.find((x) => x.slug === slug);
+            if (p) replaceUnedited(p, was);
+          }
+          for (const { slug, ...counts } of batch.append ?? []) {
+            const p = seedProjects.find((x) => x.slug === slug);
+            if (p) appendTo(p, counts);
           }
           markBatch.run(batch.id);
         }

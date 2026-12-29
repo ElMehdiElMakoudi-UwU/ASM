@@ -5,7 +5,7 @@ import { Placeholder } from "@/components/placeholder";
 import { FinalCta } from "@/components/site/final-cta";
 import { Lines } from "@/components/site/lines";
 import { dict, figures, principles } from "@/content/dictionary";
-import { getSettings } from "@/lib/data";
+import { getSettings, listProjects } from "@/lib/data";
 import { isLocale, type Locale } from "@/lib/i18n";
 
 export async function generateMetadata({
@@ -34,7 +34,7 @@ export default async function StudioPage({
   const { locale: raw } = await params;
   const locale: Locale = isLocale(raw) ? raw : "fr";
   const s = dict.studio;
-  const site = await getSettings();
+  const [site, projects] = await Promise.all([getSettings(), listProjects()]);
 
   return (
     <>
@@ -92,7 +92,7 @@ export default async function StudioPage({
           {s.figuresLabel[locale]}
         </span>
         <dl className="facts">
-          {figures.map((figure) => {
+          {figures(projects.length).map((figure) => {
             const n = Number(figure.value);
             return (
               <div key={figure.label.fr} className="fact" style={{ display: "flex", flexDirection: "column-reverse" }}>

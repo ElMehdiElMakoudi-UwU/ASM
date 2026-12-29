@@ -49,7 +49,7 @@ export default async function HomePage({
   if (slides.length === 0) slides.push({ src: "/hero.jpg", alt: "", title: site.fullName, place: site.city });
 
   const marquee = [
-    ...figures.map((f) => ({ big: f.value, small: f.label[locale] })),
+    ...figures(projects.length).map((f) => ({ big: f.value, small: f.label[locale] })),
     ...site.areaServed.map((city) => ({ big: city, small: ui.north[locale] })),
   ];
 

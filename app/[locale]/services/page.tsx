@@ -27,7 +27,7 @@ export async function generateMetadata({
 
 /** One picture per line of work, from the projects themselves. */
 const serviceImages: Record<string, { src: string; alt: { fr: string; en: string } }> = {
-  architecture: { src: "/projects/villa-arcades-cover.jpg", alt: { fr: "Villa aux arcades", en: "Villa aux arcades" } },
+  architecture: { src: "/projects/villa-arcades-cover.jpg", alt: { fr: "Casa Luma", en: "Casa Luma" } },
   urbanism: { src: "/projects/alma-marrakech-02.jpg", alt: { fr: "Alma Marrakech, l'entrée de la résidence", en: "Alma Marrakech, the entrance to the residence" } },
   management: { src: "/projects/le-stade-05.jpg", alt: { fr: "Le stade", en: "Le stade" } },
   visualisation: { src: "/projects/centre-de-sante-01.jpg", alt: { fr: "Centre de santé, maquette d'étude", en: "Centre de santé, study model" } },
