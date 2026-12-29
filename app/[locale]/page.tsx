@@ -9,6 +9,7 @@ import { Lines } from "@/components/site/lines";
 import { Marquee } from "@/components/site/marquee";
 import { ProcessPath } from "@/components/site/process-path";
 import { ProjectCard } from "@/components/site/project-card";
+import { QuickContact } from "@/components/site/quick-contact";
 import { dict, figures, processStages, services } from "@/content/dictionary";
 import { getFeaturedProjects, getSettings, listProjects } from "@/lib/data";
 import { isLocale, type Locale } from "@/lib/i18n";
@@ -60,21 +61,23 @@ export default async function HomePage({
   return (
     <>
       <HeroSlideshow slides={slides} label={ui.heroSlides[locale]}>
-        <Lines as="h1" className="display d-xl" hero>
+        <p className="eyebrow hero-sign">{h.heroSignature[locale]}</p>
+        <Lines as="h1" className="display d-l" hero>
           {h.heroDisplay[locale]}
         </Lines>
         <div className="hero-foot">
-          <div data-reveal>
+          <div>
             <p className="lede">{h.heroLead[locale]}</p>
             <div className="btn-row">
-              <Link className="btn" href={`/${locale}/projects`}>
-                {h.heroCta[locale]} <span className="arr" aria-hidden="true">→</span>
+              <Link className="btn" href={`/${locale}/contact`}>
+                {ui.heroPrimary[locale]} <span className="arr" aria-hidden="true">→</span>
               </Link>
-              <Link className="btn ghost" href={`/${locale}/contact`}>
-                {ui.heroSecondary[locale]}
+              <Link className="btn ghost" href={`/${locale}/projects`}>
+                {h.heroCta[locale]}
               </Link>
             </div>
           </div>
+          <QuickContact locale={locale} settings={site} className="hero-direct" />
         </div>
       </HeroSlideshow>
 

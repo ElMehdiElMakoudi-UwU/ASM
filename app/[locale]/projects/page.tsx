@@ -41,7 +41,7 @@ export default async function ProjectsPage({
         <Lines as="h1" className="display d-xl" hero>
           {dict.ui.projectsHead[locale]}
         </Lines>
-        <p className="lede" data-reveal>
+        <p className="lede">
           {dict.projects.leadTouch[locale]}
         </p>
       </section>

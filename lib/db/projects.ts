@@ -24,6 +24,7 @@ type ProjectRow = {
   gallery: string;
   featured: number;
   sort_order: number;
+  draft: number;
 };
 
 function fromRow(row: ProjectRow): Project {
@@ -42,6 +43,7 @@ function fromRow(row: ProjectRow): Project {
     cover: row.cover,
     gallery: JSON.parse(row.gallery),
     featured: !!row.featured,
+    draft: !!row.draft,
   };
 }
 
@@ -83,6 +85,7 @@ function toParams(p: ProjectInput) {
     cover: p.cover,
     gallery: JSON.stringify(p.gallery satisfies GalleryItem[]),
     featured: p.featured ? 1 : 0,
+    draft: p.draft ? 1 : 0,
   };
 }
 
@@ -96,11 +99,11 @@ export function createProjectRaw(p: ProjectInput) {
     INSERT INTO projects (
       slug, ref, title, category, programme_fr, programme_en,
       location_fr, location_en, year, frame_fr, frame_en, role_fr, role_en,
-      summary_fr, summary_en, body_fr, body_en, cover, gallery, featured, sort_order
+      summary_fr, summary_en, body_fr, body_en, cover, gallery, featured, draft, sort_order
     ) VALUES (
       @slug, @ref, @title, @category, @programme_fr, @programme_en,
       @location_fr, @location_en, @year, @frame_fr, @frame_en, @role_fr, @role_en,
-      @summary_fr, @summary_en, @body_fr, @body_en, @cover, @gallery, @featured, @sort_order
+      @summary_fr, @summary_en, @body_fr, @body_en, @cover, @gallery, @featured, @draft, @sort_order
     )
   `).run({ ...toParams(p), sort_order: maxOrder + 1 });
 }
@@ -114,7 +117,7 @@ export function updateProjectRaw(originalSlug: string, p: ProjectInput) {
       frame_fr = @frame_fr, frame_en = @frame_en, role_fr = @role_fr, role_en = @role_en,
       summary_fr = @summary_fr, summary_en = @summary_en,
       body_fr = @body_fr, body_en = @body_en,
-      cover = @cover, gallery = @gallery, featured = @featured
+      cover = @cover, gallery = @gallery, featured = @featured, draft = @draft
     WHERE slug = @originalSlug
   `).run({ ...toParams(p), originalSlug });
 }

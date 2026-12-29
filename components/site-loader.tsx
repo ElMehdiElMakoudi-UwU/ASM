@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AsmMark } from "@/components/asm-mark";
-import { gsap, PAGE_READY_EVENT, prefersReducedMotion, ScrollTrigger } from "@/lib/gsap";
+import { gsap, isSmallScreen, PAGE_READY_EVENT, prefersReducedMotion, ScrollTrigger } from "@/lib/gsap";
 
 /** Dispatched by SiteHeader when its logo is clicked from another page. */
 export const LOGO_INTRO_EVENT = "asm:logo-intro";
@@ -10,22 +10,18 @@ export const LOGO_INTRO_EVENT = "asm:logo-intro";
 /**
  * "Threshold" — the mark assembles itself from its three forms.
  *
- * Every full page load: on the ink backdrop, the roof (A), the stair (S) and
+ * Clicking the header's own logo from another page plays it (see
+ * LOGO_INTRO_EVENT); a page load never does, so nothing covers the first
+ * screen. On the ink backdrop, the roof (A), the stair (S) and
  * the portal (M) arrive as loose forms, tumble, and lock into the lockup. The
  * A's gold crossbar, the last piece of the mark, then draws itself in place
  * with a brief glow. The studio name settles underneath; then the
  * mark flies to the header and lands exactly on the real logo (measured,
  * FLIP-style) while the backdrop dissolves, and the two swap invisibly.
- * Clicking the header's own logo from another page replays it (see
- * LOGO_INTRO_EVENT).
- *
- * The overlay is server-rendered so it covers the page from the first paint;
- * it only shows while <html data-intro-active> is set, which the inline script
- * in the layout's <head> does before paint (unless reduced motion is on). With
- * no JavaScript that attribute is never set, so the overlay never shows.
+ * Off on phones and with reduced motion.
  */
 export function SiteLoader() {
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(false);
   const [run, setRun] = useState(0);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -47,7 +43,7 @@ export function SiteLoader() {
 
   useEffect(() => {
     const onLogoIntro = () => {
-      if (prefersReducedMotion()) return;
+      if (prefersReducedMotion() || isSmallScreen()) return;
       document.documentElement.setAttribute("data-intro-active", "");
       setPlaying(true);
       setRun((r) => r + 1);

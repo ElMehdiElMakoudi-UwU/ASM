@@ -179,6 +179,14 @@ export function ProjectForm({
           />
           Mettre en avant sur la page d'accueil
         </label>
+        <label className="flex items-center gap-2 text-[0.9rem]">
+          <input
+            type="checkbox"
+            checked={project.draft ?? false}
+            onChange={(e) => set("draft", e.target.checked)}
+          />
+          Brouillon : ne pas publier sur le site
+        </label>
       </Section>
 
       <Section title="Fiche (bilingue)">

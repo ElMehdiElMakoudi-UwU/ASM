@@ -63,7 +63,8 @@ db.exec(`
     cover TEXT,
     gallery TEXT NOT NULL DEFAULT '[]',
     featured INTEGER NOT NULL DEFAULT 0,
-    sort_order INTEGER NOT NULL DEFAULT 0
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    draft INTEGER NOT NULL DEFAULT 0
   );
 
   CREATE TABLE IF NOT EXISTS site_settings (
@@ -90,4 +91,17 @@ db.exec(`
     portrait TEXT
   );
 `);
+  db.transaction(addDraftColumn).immediate();
+}
+
+/** For databases created before drafts existed. */
+function addDraftColumn() {
+  const columns = db.pragma("table_info(projects)") as { name: string }[];
+  if (columns.some((c) => c.name === "draft")) return;
+  db.exec(`
+    ALTER TABLE projects ADD COLUMN draft INTEGER NOT NULL DEFAULT 0;
+    -- Dar Saada was online with a title and nothing else.
+    UPDATE projects SET draft = 1
+      WHERE slug = 'dar-said' AND cover IS NULL AND summary_fr = '' AND body_fr = '[]';
+  `);
 }

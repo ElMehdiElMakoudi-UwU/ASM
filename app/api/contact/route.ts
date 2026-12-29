@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { contactErrors } from "@/lib/contact";
 import { site } from "@/lib/site";
 
 export const runtime = "nodejs";
@@ -13,15 +14,9 @@ export const runtime = "nodejs";
  * production, so the form never silently drops an enquiry.
  */
 
-type Payload = {
-  name?: string;
-  email?: string;
-  phone?: string;
-  subject?: string;
-  message?: string;
-  company?: string;
-  locale?: string;
-};
+/** Anything but text counts as empty. */
+const text = (value: unknown, max: number) =>
+  typeof value === "string" ? value.trim().slice(0, max) : "";
 
 const WINDOW_MS = 60_000;
 const MAX_PER_WINDOW = 5;
@@ -45,9 +40,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "rate_limited" }, { status: 429 });
   }
 
-  let body: Payload;
+  let body: Record<string, unknown>;
   try {
-    body = await request.json();
+    body = Object(await request.json());
   } catch {
     return NextResponse.json({ error: "invalid_json" }, { status: 400 });
   }
@@ -55,13 +50,13 @@ export async function POST(request: Request) {
   // Spam trap filled in — accept quietly so the bot learns nothing.
   if (body.company) return NextResponse.json({ ok: true });
 
-  const name = (body.name ?? "").trim().slice(0, 120);
-  const email = (body.email ?? "").trim().slice(0, 160);
-  const phone = (body.phone ?? "").trim().slice(0, 60);
-  const subject = (body.subject ?? "").trim().slice(0, 120);
-  const message = (body.message ?? "").trim().slice(0, 5000);
+  const name = text(body.name, 120);
+  const email = text(body.email, 160);
+  const phone = text(body.phone, 60);
+  const subject = text(body.subject, 120);
+  const message = text(body.message, 5000);
 
-  if (name.length < 2 || message.length < 10 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+  if (name.length < 2 || message.length < 10 || contactErrors(email, phone).length) {
     return NextResponse.json({ error: "invalid_fields" }, { status: 422 });
   }
 
@@ -86,10 +81,10 @@ export async function POST(request: Request) {
 
   const lines = [
     `Nom / Name: ${name}`,
-    `E-mail: ${email}`,
+    email ? `E-mail: ${email}` : null,
     phone ? `Téléphone / Phone: ${phone}` : null,
     subject ? `Projet / Subject: ${subject}` : null,
-    `Langue / Language: ${body.locale ?? "fr"}`,
+    `Langue / Language: ${text(body.locale, 5) || "fr"}`,
     "",
     message,
   ].filter(Boolean);
@@ -103,7 +98,8 @@ export async function POST(request: Request) {
     body: JSON.stringify({
       from,
       to: [to],
-      reply_to: email,
+      // Without an address there is only the phone number to answer on.
+      ...(email && { reply_to: email }),
       subject: `${site.name} — ${subject || "Nouveau message"} — ${name}`,
       text: lines.join("\n"),
     }),

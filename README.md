@@ -115,7 +115,8 @@ gold piece), the **stair** (a squared S) and the **portal** (M: two posts and a
 lintel, which is exact). Every animation on the site moves these same paths
 (GSAP), so they read as the same three objects travelling with the visitor:
 
-- `site-loader.tsx` — the splash: the forms assemble into the mark, which
+- `site-loader.tsx` — the splash, when the header logo is clicked from another
+  page (never on page load or on phones): the forms assemble into the mark, which
   flies into the header.
 - `page-transition.tsx` — between pages, an ink curtain in which the forms
   lock into the mark, then scatter as the next page rises.
@@ -189,6 +190,9 @@ values must be set on the host.
 
 WhatsApp and email need no configuration; they read from `lib/site.ts`.
 
+The privacy page (`/confidentialite`) leaves out what is not confirmed yet: fill
+in `privacyFacts` in `lib/site.ts` (controller, hosting, retention, CNDP number).
+
 ## Deploying to Coolify
 
 The repository ships a `Dockerfile` using Next.js standalone output. In Coolify:
@@ -224,7 +228,17 @@ The repository ships a `Dockerfile` using Next.js standalone output. In Coolify:
    Without these, every redeploy resets the site to the seed content and
    deletes every photo the client uploaded. A single volume mounted at
    `/app` would also work, but covers more than it needs to.
-9. Attach the domain and let Coolify issue the certificate.
+9. On the application's **Domains** page, add these three with **Add domain**,
+   then redeploy so the proxy picks them up:
+
+   - `https://ateliersouhailmharrech.com` — the real site
+   - `https://www.ateliersouhailmharrech.com`
+   - `https://asm.emsquare.ma` — the old address
+
+   The app sends the last two to the first with a permanent redirect that keeps
+   the path (`oldHosts` in `next.config.ts`), but only if they are listed here
+   and their DNS points at the server: otherwise the proxy answers 503 itself.
+   Leave **www redirect** on "No redirect"; "Redirect to www" would loop.
 
 ### Sending it to the client for a first look
 

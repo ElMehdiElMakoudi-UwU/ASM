@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import { AsmMark } from "@/components/asm-mark";
 import {
   gsap,
+  isSmallScreen,
   PAGE_READY_EVENT,
   prefersReducedMotion,
   ScrollTrigger,
@@ -25,7 +26,7 @@ const trimSlash = (p: string) => (p.length > 1 ? p.replace(/\/+$/, "") : p);
  * and takes over only plain left-clicks on same-site links to another page.
  * Links marked `data-no-transition` (the header logo, which replays the full
  * splash instead), new tabs, downloads, in-page anchors, /admin and the
- * back/forward buttons are all left alone. Reduced motion turns it off.
+ * back/forward buttons are all left alone. Reduced motion and phones turn it off.
  */
 export function PageTransition() {
   const router = useRouter();
@@ -166,7 +167,7 @@ export function PageTransition() {
       if (url.origin !== window.location.origin) return;
       if (/^\/(admin|api)(\/|$)/.test(url.pathname)) return;
       if (trimSlash(url.pathname) === trimSlash(window.location.pathname)) return;
-      if (prefersReducedMotion() || html.hasAttribute("data-intro-active")) return;
+      if (prefersReducedMotion() || isSmallScreen() || html.hasAttribute("data-intro-active")) return;
 
       // Stops <Link> from navigating on its own; the curtain drives it.
       e.preventDefault();

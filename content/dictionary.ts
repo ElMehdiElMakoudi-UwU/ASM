@@ -12,10 +12,14 @@ export const dict = {
   },
 
   home: {
-    heroDisplay: { fr: "Des lieux qui tiennent.", en: "Places that hold." },
+    heroSignature: { fr: "Des lieux qui tiennent.", en: "Places that hold." },
+    heroDisplay: {
+      fr: "Architecte à Tanger, de la conception au chantier.",
+      en: "Architect in Tangier, from design to building site.",
+    },
     heroLead: {
-      fr: "Atelier d'architecture à Tanger. Nous dessinons des bâtiments qui tiennent au climat, à l'usage et au temps.",
-      en: "Architecture studio in Tangier. We design buildings that hold up to the climate, to use, and to time.",
+      fr: "Villas, immeubles et architecture intérieure. Nous étudions votre terrain, concevons des espaces adaptés à vos usages et vous accompagnons selon la mission définie.",
+      en: "Houses, apartment buildings and interiors. We study your plot, design spaces that fit how you live or work, and support you within the agreed scope.",
     },
     heroCta: { fr: "Voir les projets", en: "See the projects" },
     scroll: { fr: "Faire défiler", en: "Scroll" },
@@ -131,7 +135,7 @@ export const dict = {
     name: { fr: "Nom", en: "Name" },
     email: { fr: "E-mail", en: "Email" },
     phone: { fr: "Téléphone", en: "Phone" },
-    phoneOptional: { fr: "facultatif", en: "optional" },
+    phoneOrEmail: { fr: "ou e-mail, au choix", en: "or email, either one" },
     subject: { fr: "Nature du projet", en: "Type of project" },
     subjectOptions: {
       fr: [
@@ -160,6 +164,10 @@ export const dict = {
     },
     send: { fr: "Envoyer", en: "Send" },
     sending: { fr: "Envoi en cours", en: "Sending" },
+    privacyNotice: {
+      fr: "Ces informations servent à répondre à votre demande.",
+      en: "We use these details to answer your enquiry.",
+    },
     success: {
       fr: "Message reçu. Nous revenons vers vous sous 48 heures ouvrées.",
       en: "Message received. We will come back to you within two working days.",
@@ -170,6 +178,11 @@ export const dict = {
     },
     errorName: { fr: "Indiquez votre nom.", en: "Enter your name." },
     errorEmail: { fr: "Indiquez une adresse e-mail valide.", en: "Enter a valid email address." },
+    errorPhone: { fr: "Indiquez un numéro de téléphone valide.", en: "Enter a valid phone number." },
+    errorContact: {
+      fr: "Laissez un téléphone ou un e-mail, pour que l'atelier puisse vous répondre.",
+      en: "Leave a phone number or an email, so the studio can reply.",
+    },
     errorMessage: {
       fr: "Décrivez votre projet en quelques lignes.",
       en: "Describe your project in a few lines.",
@@ -201,7 +214,7 @@ export const dict = {
     dockCall: { fr: "Appeler", en: "Call" },
     dockEmail: { fr: "E-mail", en: "Email" },
     dockBrief: { fr: "Préparer un brief", en: "Write a brief" },
-    heroSecondary: { fr: "Écrire à l'atelier", en: "Write to the studio" },
+    heroPrimary: { fr: "Parler de votre projet", en: "Talk about your project" },
     heroSlides: { fr: "Projets à l'affiche", en: "Featured projects" },
     railTitle: { fr: "Projets choisis", en: "Selected work" },
     north: { fr: "Nord du Maroc", en: "Northern Morocco" },
@@ -307,6 +320,58 @@ export const dict = {
     again: { fr: "Écrire un autre brief", en: "Write another brief" },
   },
 
+  /** /confidentialite. Only what the code does; what only the studio knows is in lib/site.ts. */
+  privacy: {
+    title: { fr: "Politique de confidentialité", en: "Privacy policy" },
+    lead: {
+      fr: "Ce que devient ce que vous nous écrivez, et comment nous joindre à ce sujet.",
+      en: "What happens to what you send us, and how to reach us about it.",
+    },
+    whoTitle: { fr: "Qui est responsable", en: "Who is responsible" },
+    whatTitle: { fr: "Ce que le formulaire recueille", en: "What the form collects" },
+    what: {
+      fr: [
+        "Obligatoire : votre nom, la description de votre projet et un moyen de vous répondre, téléphone ou e-mail.",
+        "Vous indiquez aussi le type de projet et où il en est. La ville du terrain est facultative.",
+      ],
+      en: [
+        "Required: your name, a description of your project and one way to answer you, phone or email.",
+        "You also tell us the type of project and where it stands. The location of the plot is optional.",
+      ],
+    },
+    whyTitle: { fr: "Pourquoi", en: "Why" },
+    why: {
+      fr: ["Pour étudier votre demande et vous répondre."],
+      en: ["To study your enquiry and answer you."],
+    },
+    recipientsTitle: { fr: "Qui les reçoit", en: "Who receives them" },
+    recipients: {
+      fr: [
+        "L'atelier, par e-mail. L'envoi passe par le prestataire Resend. Le site lui-même n'enregistre pas votre message.",
+        "Si vous choisissez WhatsApp, votre message passe par ce service et suit ses propres règles.",
+      ],
+      en: [
+        "The studio, by email. Delivery goes through the provider Resend. The website itself does not store your message.",
+        "If you choose WhatsApp, your message goes through that service and follows its own rules.",
+      ],
+    },
+    retentionTitle: { fr: "Combien de temps", en: "How long" },
+    cookiesTitle: { fr: "Cookies et mesure d'audience", en: "Cookies and analytics" },
+    cookies: {
+      fr: ["Les pages publiques ne déposent pas de cookie et n'utilisent pas d'outil de mesure d'audience."],
+      en: ["The public pages set no cookies and use no analytics tool."],
+    },
+    rightsTitle: { fr: "Vos droits", en: "Your rights" },
+    rights: {
+      fr: [
+        "La loi marocaine 09-08 vous permet de demander l'accès à vos données, leur rectification, et de vous opposer à leur traitement. Écrivez-nous à l'adresse ci-dessous.",
+      ],
+      en: [
+        "Moroccan law 09-08 lets you ask for access to your data, have it corrected, and object to its use. Write to us at the address below.",
+      ],
+    },
+  },
+
   footer: {
     tagline: {
       fr: "Atelier d'architecture, Tanger",
@@ -316,6 +381,7 @@ export const dict = {
     contactLabel: { fr: "Contact", en: "Contact" },
     followLabel: { fr: "Suivre", en: "Follow" },
     rights: { fr: "Tous droits réservés", en: "All rights reserved" },
+    privacy: { fr: "Confidentialité", en: "Privacy" },
     langLabel: { fr: "Langue", en: "Language" },
   },
 

@@ -3,7 +3,7 @@
 import Lenis from "lenis";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { gsap, prefersReducedMotion, ScrollTrigger, whenPageReady } from "@/lib/gsap";
+import { gsap, prefersReducedMotion, ScrollTrigger } from "@/lib/gsap";
 
 declare global {
   interface Window {
@@ -19,7 +19,8 @@ const finePointer = () => window.matchMedia("(hover: hover) and (pointer: fine)"
  * - smooth scrolling (Lenis, mouse and trackpad only), driving ScrollTrigger;
  * - per page: `[data-reveal]` blocks rise in, `[data-reveal="img"]` images
  *   open with a diagonal wipe, `[data-parallax]` drifts, `[data-count]` counts
- *   up — re-armed on every route change;
+ *   up — re-armed on every route change. Never put them on the first screen:
+ *   its text must be readable before any script runs;
  * - magnetic `.btn`s and the round cursor label for `[data-cursor]`, both by
  *   delegation so they cover every page without rebinding.
  *
@@ -141,7 +142,6 @@ export function SiteMotion() {
       { rootMargin: "0px 0px -8% 0px" },
     );
 
-    const cancels: (() => void)[] = [];
     const ctx = gsap.context(() => {
       main.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => {
         if (el.dataset.reveal === "img") {
@@ -150,23 +150,13 @@ export function SiteMotion() {
           io.observe(el);
           return;
         }
-        const inHero = !!el.closest(".hero, .ph-hero, .page-head");
-        const tween = () =>
-          gsap.to(el, {
-            opacity: 1,
-            y: 0,
-            duration: 1.05,
-            ease: "expo.out",
-            delay: inHero ? 0.55 : 0,
-            scrollTrigger: inHero ? undefined : { trigger: el, start: "top 92%", once: true },
-          });
-        if (inHero) {
-          // Runs now if nothing covers the page (we are still inside the
-          // context), otherwise when the splash or curtain lifts.
-          let sync = true;
-          cancels.push(whenPageReady(() => (sync ? tween() : ctx.add(tween))));
-          sync = false;
-        } else tween();
+        gsap.to(el, {
+          opacity: 1,
+          y: 0,
+          duration: 1.05,
+          ease: "expo.out",
+          scrollTrigger: { trigger: el, start: "top 92%", once: true },
+        });
       });
 
       main.querySelectorAll<HTMLElement>("[data-parallax]").forEach((el) => {
@@ -212,7 +202,6 @@ export function SiteMotion() {
       window.removeEventListener("load", onLoad);
       window.clearTimeout(t);
       io.disconnect();
-      cancels.forEach((c) => c());
       ctx.revert();
     };
   }, [pathname]);

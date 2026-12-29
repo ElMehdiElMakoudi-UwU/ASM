@@ -86,6 +86,7 @@ export function AdminProjectList({ initialProjects }: { initialProjects: Project
               <Link href={`/admin/projects/${project.slug}/edit`} className="hover:underline">
                 {project.title}
               </Link>
+              {project.draft && <span className="text-graphite"> — brouillon</span>}
             </td>
             <td className="py-3 text-graphite">{project.category}</td>
             <td className="py-3 text-graphite">{project.featured ? "Oui" : "—"}</td>
